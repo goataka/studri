@@ -1141,3 +1141,30 @@ main {
 .speak:hover { background: #f4f9ef; }
 
 .speak-small { margin: 6px auto; padding: 6px 14px; font-size: 0.9rem; }
+
+/* おぼえようカード */
+.intro-panel { text-align: center; }
+
+.intro-rule { margin: 12px auto; max-width: 34rem; font-size: 1.05rem; line-height: 1.8; }
+
+.intro-words { display: grid; gap: 8px; margin: 16px auto; padding: 0; max-width: 28rem; list-style: none; }
+
+.intro-words li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf8;
+}
+
+.intro-words b { font-size: 1.2rem; }
+
+.intro-words span { flex-basis: 100%; order: 3; color: var(--muted); text-align: left; }
+
+.intro-words .speak { margin: 0; }
+
+.course-rule { border: 0; background: none; color: #426d4f; font-weight: 800; cursor: pointer; }

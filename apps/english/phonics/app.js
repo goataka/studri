@@ -149,9 +149,9 @@ const questionBank = {
     { level: 1, prompt: "cub に e をつけた cube の u はどの音？", word: "cube", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/uː/"], explanation: "おわりの e で u が ユー の音になることばがあるよ。" },
     { level: 1, prompt: "mad と made。おわりで発音しない文字は？", word: "made", card: "mad？", answer: "e", choices: ["e", "a", "d", "m"], explanation: "made のさいごの e は発音しないサイレントeだよ。" },
     { level: 1, prompt: "not と note。おわりで発音しない文字は？", word: "note", card: "not？", answer: "e", choices: ["e", "o", "t", "n"], explanation: "note のさいごの e は発音しないよ。o の音がかわる合図だね。" },
-    { level: 2, prompt: "fin と fine。母音 i がかわる理由は？", word: "fine", card: "fin？", answer: "さいごのe", choices: ["さいごのe", "はじめのf", "おわりのn", "母音がない"], explanation: "おわりの e が i の音を アイ にかえるよ。" },
-    { level: 2, prompt: "pet と Pete。母音 e の音がかわる合図は？", word: "Pete", card: "pet？", answer: "さいごのe", choices: ["さいごのe", "はじめのP", "おわりのt", "文字が2つ"], explanation: "おわりの e によって、母音がアルファベットの名前の音になるよ。" },
-    { level: 3, prompt: "tap と tape。おわりの e の音は？", word: "tape", card: "tap？", answer: "発音しない", choices: ["発音しない", "/e/", "/iː/", "/ə/"], explanation: "サイレントeはおわりで発音せず、前の母音の音にえいきょうするよ。" },
+    { level: 2, prompt: "fin と fine。fine の i はどの音？", word: "fine", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "おわりの e で、i が アイ の音になるよ。" },
+    { level: 2, prompt: "pet と Pete。Pete の e はどの音？", word: "Pete", focus: [1, 1], answer: "/iː/", choices: ["/iː/", "/e/", "/eɪ/", "/aɪ/"], explanation: "おわりの e で、e が イー の音になるよ。" },
+    { level: 3, prompt: "tap と tape。tape の a はどの音？", word: "tape", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/e/", "/aɪ/"], explanation: "おわりの e で、a が エイ の音になるよ。" },
     { level: 3, prompt: "cut と cute。cute の u はどの音？", word: "cute", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/aɪ/"], explanation: "cute の u は ユー の音。さいごの e は発音しないよ。" },
     { level: 2, prompt: "hop と hope。hope の o はどの音？", word: "hope", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ʌ/", "/ɔɪ/"], explanation: "hope の o は オウ。おわりの e が合図だよ。" },
     { level: 3, prompt: "rid と ride。ride の i はどの音？", word: "ride", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "ride の i は アイ の音だよ。" },
@@ -162,7 +162,7 @@ const questionBank = {
     { level: 0, prompt: "boat の oa が表す母音の音は？", word: "boat", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ɔɪ/", "/aʊ/"], explanation: "boat の oa は オウ の音を表すよ。" },
     { level: 1, prompt: "moon の oo が表す母音の音は？", word: "moon", focus: [1, 1], answer: "/uː/", choices: ["/uː/", "/ʊ/", "/ʌ/", "/ɔː/"], explanation: "moon の oo は ウー の音だよ。" },
     { level: 1, prompt: "book の oo が表す母音の音は？", word: "book", focus: [1, 1], answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/oʊ/", "/ɒ/"], explanation: "book の oo は moon とちがって、短い ウ の音だよ。" },
-    { level: 1, prompt: "seed のまんなかの音に合うつづりは？", word: "seed", focus: [1, 1], answer: "ee", choices: ["ee", "ea", "ai", "oa"], explanation: "seed は ee が イー の音を表すよ。" },
+    { level: 1, prompt: "food の oo が表す母音の音は？", word: "food", focus: [1, 1], answer: "/uː/", choices: ["/uː/", "/ʊ/", "/oʊ/", "/ɒ/"], explanation: "food の oo は moon と同じ、のばす ウー の音だよ。" },
     { level: 2, prompt: "play の ay が表す母音の音は？", word: "play", focus: [2, 3], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/aɪ/", "/ɔɪ/"], explanation: "play の ay は エイ の音を表すよ。" },
     { level: 2, prompt: "coin の oi が表す母音の音は？", word: "coin", focus: [1, 2], answer: "/ɔɪ/", choices: ["/ɔɪ/", "/oʊ/", "/aɪ/", "/aʊ/"], explanation: "coin の oi は オイ の音だよ。" },
     { level: 3, prompt: "cloud の ou が表す母音の音は？", word: "cloud", focus: [2, 3], answer: "/aʊ/", choices: ["/aʊ/", "/oʊ/", "/uː/", "/ɔɪ/"], explanation: "cloud の ou は アウ の音を表すよ。" },
@@ -276,6 +276,24 @@ const courseTips = {
   "tricky-2": "ルールどおりに読めないことばだよ。🔈できいて、音でおぼえよう。",
   "tricky-3": "ルールどおりに読めないことばだよ。🔈できいて、音でおぼえよう。",
 };
+
+// コースのはじめに出す「おぼえよう」カード：ルールとれいのことば
+const courseRules = {
+  "alphabet-4": { text: "a・e・i・o・u は母音だよ。ことばのはじめでは、みじかい音で読むよ。", words: ["apple", "egg", "umbrella"] },
+  "alphabet-1": { text: "子音は、はじめの音だけをみじかく言うよ。b は ブ、c は ク、d は ドゥ。", words: ["bus", "cat", "dog"] },
+  "alphabet-2": { text: "j は ジュ、k は ク、l は ル。口の形をまねして言ってみよう。", words: ["juice", "king", "lemon"] },
+  "alphabet-3": { text: "r は ル、v は ヴ、z は ズ。にている音に気をつけよう。", words: ["robot", "violin", "zoo"] },
+  "short-vowels": { text: "子音・母音・子音の3文字のことばは、まんなかの母音をみじかく読むよ。a は口を大きくあけて ア、u は小さくして ア（弱い）。", words: ["cat", "sun", "pig"] },
+  "consonant-teams": { text: "2つの文字で1つの音になるつづりがあるよ。sh→シュ、ch→チ、th→ス（息の音）・ズ（声の音）、ph→フ。", words: ["ship", "chin", "thin"] },
+  "silent-e": { text: "おわりに e がつくと、e は読まずに、前の母音をアルファベットの名前の音で読むよ。cap→cape（エイ）、kit→kite（アイ）。", words: ["cape", "kite", "hope"] },
+  "vowel-teams": { text: "母音が2つならぶと、1つの音になるよ。ai→エイ、ee→イー、oa→オウ、oo→ウー。", words: ["rain", "seed", "boat"] },
+  "consonant-blends": { text: "子音が2つつづくときは、間に母音を入れずにつなげて言うよ。bl→ブル、st→ストゥ。", words: ["blue", "star", "frog"] },
+  "consonant-exceptions": { text: "c や g は読み方がかわることがあるよ（city の c は ス）。kn の k、wr の w、mb の b は読まないよ。", words: ["city", "knife", "write"] },
+  "vowel-teams-2": { text: "ea・ou・ow・oy・aw なども、2つで1つの音になるよ。ow には アウ と オウ の2つの読み方があるよ。", words: ["tea", "cow", "snow"] },
+  "r-vowels": { text: "母音のあとに r がつくと、音がのびるよ。ar・er・ir・ur→アー、or→オー、air・are→エア。", words: ["car", "bird", "door"] },
+  "silent-e-2": { text: "a_e・i_e・o_e・u_e・e_e は、おわりの e を読まずに、母音をアルファベットの名前の音で読むよ。", words: ["cake", "bike", "home"] },
+};
+const trickyRule = "ルールどおりに読めないことばだよ。よく出るので、🔈できいて、そのままおぼえよう。";
 
 function buildHint(question, courseId) {
   if (question.hint) return question.hint;
@@ -513,7 +531,7 @@ function createNextCourseCard(course) {
   const progress = document.createElement("p");
   progress.className = "next-course-progress";
   progress.textContent = `まちがえずにごうかく ${stats.streak} / ${PASS_STREAK}回`;
-  const button = createCourseButton("はじめる", "start next-course-start", () => startQuiz(course.id));
+  const button = createCourseButton("はじめる", "start next-course-start", () => beginCourse(course.id));
   card.append(label, title, summary, progress, button);
   return card;
 }
@@ -536,7 +554,7 @@ function createCourseCard(course) {
   startButton.type = "button";
   startButton.className = "course-start";
   startButton.append(createCourseCopy(course, stats), createCourseProgress(stats));
-  startButton.addEventListener("click", () => startQuiz(course.id));
+  startButton.addEventListener("click", () => beginCourse(course.id));
 
   const side = document.createElement("div");
   side.className = "course-side";
@@ -650,7 +668,12 @@ function createCourseTools(course) {
   logButton.dataset.reviewCourse = course.id;
   logButton.textContent = "📜 まちがいログ";
   logButton.addEventListener("click", () => showCourseLog(course));
-  group.append(logButton);
+  const ruleButton = document.createElement("button");
+  ruleButton.type = "button";
+  ruleButton.className = "course-rule";
+  ruleButton.textContent = "📘 おぼえよう";
+  ruleButton.addEventListener("click", () => showIntro(course.id));
+  group.append(ruleButton, logButton);
   return group;
 }
 
@@ -723,6 +746,46 @@ function hidePanels() {
   getElement("courses").classList.remove("hidden");
 }
 
+// はじめてのコースでは、まず「おぼえよう」カードを出す
+function beginCourse(courseId) {
+  if (getStats(courseId).attempts === 0) showIntro(courseId);
+  else startQuiz(courseId);
+}
+
+function showIntro(courseId) {
+  selectedCourse = courseId;
+  const course = courses.find((item) => item.id === courseId);
+  getElement("introTitle").textContent = `${course.icon} ${course.title}`;
+  const tricky = trickyWordLessons.find((lesson) => lesson.id === courseId);
+  const rule = courseRules[courseId];
+  getElement("introRule").textContent = tricky ? trickyRule : rule.text;
+  const list = getElement("introWords");
+  list.replaceChildren();
+  const examples = tricky
+    ? tricky.words.slice(0, 3).map(([word, reading]) => ({ word, detail: `読み方：${reading}` }))
+    : rule.words.map((word) => ({ word, detail: `音のくぎり：${wordInfo[word].split}` }));
+  examples.forEach(({ word, detail }) => {
+    const item = document.createElement("li");
+    const name = document.createElement("b");
+    name.textContent = word;
+    const note = document.createElement("span");
+    note.textContent = detail;
+    item.append(name, note);
+    if (speechSupported) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "speak speak-small";
+      button.textContent = "🔈";
+      button.setAttribute("aria-label", `${word} をきく`);
+      button.addEventListener("click", () => speakEnglish(word));
+      item.append(button);
+    }
+    list.append(item);
+  });
+  showScreen("intro");
+  getElement("introStart").focus();
+}
+
 function startQuiz(courseId, mode = "basic") {
   clearInterval(modeTimer);
   selectedCourse = courseId;
@@ -768,7 +831,7 @@ function startReview(entry) {
 }
 
 function showScreen(screen) {
-  ["home", "quiz", "result"].forEach((id) => getElement(id).classList.toggle("hidden", id !== screen));
+  ["home", "intro", "quiz", "result"].forEach((id) => getElement(id).classList.toggle("hidden", id !== screen));
 }
 
 function selectQuestion(index) {
@@ -973,7 +1036,10 @@ function createWordInfo(word) {
   const info = wordInfo[word];
   const box = document.createElement("p");
   box.className = "word-info";
-  if (!info) return box;
+  if (!info) {
+    if (trickyWordMeanings[word]) box.textContent = `意味：${trickyWordMeanings[word]}`;
+    return box;
+  }
   box.append(`音のくぎり：${info.split}`, document.createElement("br"), `カタカナでは：${info.kana}`);
   return box;
 }
@@ -1222,6 +1288,8 @@ function registerEvents() {
     if (quiz) speakEnglish(spokenWordOf(quiz.questions[quiz.index]));
   });
   getElement("again").addEventListener("click", () => startQuiz(selectedCourse));
+  getElement("introStart").addEventListener("click", () => startQuiz(selectedCourse));
+  getElement("introBack").addEventListener("click", returnToCourses);
   getElement("homeButton").addEventListener("click", returnToCourses);
   getElement("timeAttack").addEventListener("click", () => startQuiz(selectedCourse, "time"));
   getElement("chainAttack").addEventListener("click", () => startQuiz(selectedCourse, "chain"));
