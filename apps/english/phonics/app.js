@@ -38,7 +38,7 @@ const phonicsSounds = {
   "/ɪ/": "イ",
   "/i/": "イ",
   "/ɒ/": "オ",
-  "/ʌ/": "ア",
+  "/ʌ/": "ア（弱い）",
   "/ɑː/": "アー",
   "/ɔː/": "オー",
   "/ʊ/": "ウ",
@@ -87,6 +87,27 @@ const letterExampleWords = {
   i: "ink", j: "juice", k: "king", l: "lemon", m: "milk", n: "nut", o: "orange", p: "pen",
   r: "robot", s: "sun", t: "tomato", u: "umbrella", v: "violin", w: "watch", y: "yo-yo", z: "zoo",
 };
+
+// コースの難しさ（★1〜3）と、学年のめやす。おとなが確認しやすいよう、コースごとに決めて書く
+const courseDifficulty = {
+  "alphabet-4": { stars: 1, grade: "小学1年ごろ" },
+  "alphabet-1": { stars: 1, grade: "小学1年ごろ" },
+  "alphabet-2": { stars: 1, grade: "小学1年ごろ" },
+  "alphabet-3": { stars: 1, grade: "小学1年ごろ" },
+  "short-vowels": { stars: 1, grade: "小学1年ごろ" },
+  "consonant-teams": { stars: 2, grade: "小学2年ごろ" },
+  "silent-e": { stars: 2, grade: "小学2年ごろ" },
+  "vowel-teams": { stars: 2, grade: "小学2年ごろ" },
+  "consonant-blends": { stars: 2, grade: "小学2年ごろ" },
+  "silent-e-2": { stars: 2, grade: "小学2年ごろ" },
+  "consonant-exceptions": { stars: 3, grade: "小学3年ごろ" },
+  "vowel-teams-2": { stars: 3, grade: "小学3年ごろ" },
+  "r-vowels": { stars: 3, grade: "小学3年ごろ" },
+  "tricky-1": { stars: 1, grade: "小学1年ごろ" },
+  "tricky-2": { stars: 2, grade: "小学2年ごろ" },
+  "tricky-3": { stars: 3, grade: "小学3年ごろ" },
+};
+
 const courses = [
   ...alphabetLetterCourses,
   { id: "short-vowels", title: "みじかい母音", icon: "🍎", summary: "みじかい母音の音と、3文字のことば（cat・dog など）" },
@@ -351,6 +372,19 @@ for (const pool of Object.values(questionBank)) {
   }
 }
 
+// 問題のことばの絵（images/ のPNG）。ここにないことばは、絵を出さずにことばだけを出す
+const illustratedWords = new Set([
+  "apple", "bag", "bed", "bike", "boat", "book",
+  "box", "bus", "cake", "cat", "cloud", "coin",
+  "cup", "dog", "duck", "egg", "fish", "fox",
+  "gorilla", "hat", "hen", "home", "ink", "jam",
+  "juice", "king", "kite", "lemon", "map", "milk",
+  "moon", "nut", "orange", "pen", "pig", "queen",
+  "rain", "red", "ring", "robot", "seed", "ship",
+  "sun", "tomato", "top", "train", "umbrella", "van",
+  "violin", "watch", "web", "yo-yo", "zip", "zoo",
+]);
+
 const defaultData = () => ({ stats: {}, wrong: [], history: [] });
 const getElement = (id) => document.getElementById(id);
 let learningData = loadLearningData();
@@ -400,7 +434,7 @@ function appendPhonicsText(element, text) {
   if (lastIndex < text.length) element.append(text.slice(lastIndex));
 }
 
-// 結果の画面では、カタカナと発音記号を並べて表示する
+// 結果の画面では、子ども向けにカタカナだけを表示する（発音記号は子ども画面に出さない）
 function appendAnswerText(element, value) {
   if (phonicsLetterSounds[value]) {
     appendLetterChoice(element, value);
@@ -410,10 +444,7 @@ function appendAnswerText(element, value) {
     const kana = document.createElement("span");
     kana.className = "phonics-kana";
     kana.textContent = phonicsResultSounds[value] || phonicsSounds[value];
-    const symbol = document.createElement("small");
-    symbol.className = "phonics-letter";
-    symbol.textContent = `（${value}）`;
-    pronunciation.append(kana, symbol);
+    pronunciation.append(kana);
     element.append(pronunciation);
   } else {
     appendPhonicsText(element, value);
@@ -456,10 +487,34 @@ function findNextCourse() {
   return courses.find((course) => getStats(course.id).streak < PASS_STREAK) || courses[0];
 }
 
+// 保護者向けに、いまの進み具合を1つの場所にまとめる
+function renderParentSummary() {
+  const summary = getElement("parentSummary");
+  summary.replaceChildren();
+  const passedCount = courses.filter((course) => getStats(course.id).streak >= PASS_STREAK).length;
+  const attemptCount = courses.reduce((total, course) => total + getStats(course.id).attempts, 0);
+  const unresolvedMistakeCount = learningData.wrong.filter((entry) => !entry.reviewed).length;
+  const heading = document.createElement("p");
+  heading.className = "eyebrow";
+  heading.textContent = "ほごしゃの方へ：いまのようす";
+  const list = document.createElement("ul");
+  [
+    `ごうかくしたコース：${passedCount} / ${courses.length}`,
+    `ちょうせんした回数：${attemptCount}回`,
+    `まだとき直していないまちがい：${unresolvedMistakeCount}問`,
+  ].forEach((text) => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    list.append(item);
+  });
+  summary.append(heading, list);
+}
+
 function renderCourses() {
   const list = getElement("courses");
   list.replaceChildren();
   getElement("courseCount").textContent = `全${courses.length}コース`;
+  renderParentSummary();
   const next = findNextCourse();
   if (!sectionsInitialized) {
     openSections.add(sectionOf(next));
@@ -570,11 +625,20 @@ function createCourseCopy(course, stats) {
   name.append(createIcon("course-icon", course.icon), document.createTextNode(` ${course.title}`));
   const summary = document.createElement("small");
   summary.textContent = course.summary;
+  const level = document.createElement("small");
+  level.className = "course-level";
+  level.textContent = createLevelText(course.id);
   const record = document.createElement("small");
   record.className = "course-meta";
   record.textContent = `ちょうせん ${stats.attempts}回・ベスト ${stats.best ? `${stats.best}秒` : "--"}`;
-  copy.append(name, summary, record);
+  copy.append(name, summary, level, record);
   return copy;
+}
+
+function createLevelText(courseId) {
+  const difficulty = courseDifficulty[courseId];
+  if (!difficulty) return "";
+  return `むずかしさ ${"★".repeat(difficulty.stars)}${"☆".repeat(3 - difficulty.stars)}・${difficulty.grade}`;
 }
 
 function createCourseProgress(stats) {
@@ -684,7 +748,11 @@ function showCourseLog(course) {
     list.append(createEmptyMessage("まだまちがいはありません。ちょうせんしてみよう！"));
     return;
   }
-  entries.slice(-12).reverse().forEach((entry) => list.append(createReviewItem(entry)));
+  // とき直しずみの問題は下にまとめ、まだ直していない問題を先に出す
+  const recentEntries = entries.slice(-12).reverse();
+  const unresolvedEntries = recentEntries.filter((entry) => !entry.reviewed);
+  const resolvedEntries = recentEntries.filter((entry) => entry.reviewed);
+  [...unresolvedEntries, ...resolvedEntries].forEach((entry) => list.append(createReviewItem(entry)));
 }
 
 function createEmptyMessage(text) {
@@ -709,12 +777,14 @@ function createReviewItem(entry) {
   const explanation = document.createElement("p");
   appendPhonicsText(explanation, entry.explanation);
   item.append(question, word, mistake, explanation);
+  item.classList.toggle("is-reviewed", Boolean(entry.reviewed));
   if (entry.reviewed) {
     const reviewed = document.createElement("small");
-    reviewed.textContent = "✅ とき直しずみ";
+    reviewed.textContent = "✅ とき直しずみ（もういちど、とけます）";
     item.append(reviewed);
   }
-  item.append(createCourseButton("この問題をとき直す", "outline", () => startReview(entry)));
+  const buttonLabel = entry.reviewed ? "もういちどとき直す" : "この問題をとき直す";
+  item.append(createCourseButton(buttonLabel, "outline", () => startReview(entry)));
   return item;
 }
 
@@ -771,13 +841,17 @@ function showScreen(screen) {
   ["home", "quiz", "result"].forEach((id) => getElement(id).classList.toggle("hidden", id !== screen));
 }
 
+// 同じことばの繰り返しを避けるため、まだ出ていないことばを優先する。
+// 出せることばがなくなったら、出ていない問題文、そのほかの順に選ぶ。
 function selectQuestion(index) {
   const pool = questionBank[selectedCourse];
   const level = Math.min(3, Math.floor(index / 3));
   const available = pool.filter((question) => question.level <= level);
-  const prior = new Set(quiz.questions.map((question) => question.prompt));
-  const fresh = available.filter((question) => !prior.has(question.prompt));
-  const choices = fresh.length ? fresh : available;
+  const priorPrompts = new Set(quiz.questions.map((question) => question.prompt));
+  const priorWords = new Set(quiz.questions.map((question) => question.word));
+  const freshWords = available.filter((question) => !priorWords.has(question.word));
+  const freshPrompts = available.filter((question) => !priorPrompts.has(question.prompt));
+  const choices = freshWords.length ? freshWords : freshPrompts.length ? freshPrompts : available;
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
@@ -796,7 +870,18 @@ function renderProblem() {
   problem.replaceChildren();
   appendPhonicsText(problem, question.prompt);
   const wordCard = getElement("wordCard");
-  wordCard.textContent = buildCard(question);
+  wordCard.replaceChildren();
+  if (illustratedWords.has(question.word)) {
+    // 絵は飾りなので、読み上げ用の説明（alt）は空にして、ことばの文字で伝える
+    const picture = document.createElement("img");
+    picture.className = "word-picture";
+    picture.src = `images/${question.word}.png`;
+    picture.alt = "";
+    picture.width = 96;
+    picture.height = 96;
+    wordCard.append(picture);
+  }
+  wordCard.append(document.createTextNode(buildCard(question)));
   wordCard.dataset.word = question.word;
   const meaningHint = getElement("meaningHint");
   const info = wordInfo[question.word];
@@ -1088,6 +1173,8 @@ function renderResult(stats, elapsedSeconds) {
   const unlocked = stats.streak >= PASS_STREAK;
   getElement("timeAttack").disabled = !unlocked;
   getElement("chainAttack").disabled = !unlocked;
+  // ロック中のチャレンジは1行の予告にたたむ（解放後に大きく出す）
+  document.querySelectorAll(".challenge").forEach((card) => card.classList.toggle("is-locked", !unlocked));
   renderCourses();
 }
 
@@ -1169,10 +1256,34 @@ function speakEnglish(text) {
     utterance.rate = 0.8;
     const voice = window.speechSynthesis.getVoices().find((item) => item.lang?.startsWith("en"));
     if (voice) utterance.voice = voice;
+    utterance.onerror = () => showSpeechNotice("おとをさいせいできませんでした。もういちどおしてね。");
     window.speechSynthesis.speak(utterance);
   } catch {
-    // 読み上げが使えない環境では何もしない
+    showSpeechNotice("おとをさいせいできませんでした。もういちどおしてね。");
   }
+}
+
+// 音が出ないときに、その理由を子どもと保護者に見えるように伝える
+function showSpeechNotice(message) {
+  const notice = getElement("speechNotice");
+  notice.textContent = message;
+  notice.classList.toggle("hidden", !message);
+}
+
+function speakWithNotice(text) {
+  if (!speechSupported) {
+    showSpeechNotice("このたんまつでは、おとをきくことができません。");
+    return;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) {
+    showSpeechNotice("おとをじゅんびちゅうです。すこしまってから、もういちどおしてね。");
+  } else if (!voices.some((voice) => voice.lang?.startsWith("en"))) {
+    showSpeechNotice("えいごの声がないため、ふつうの声でよみあげるよ。");
+  } else {
+    showSpeechNotice("");
+  }
+  speakEnglish(text);
 }
 
 function createSpeakButton(question) {
@@ -1219,7 +1330,7 @@ function registerEvents() {
   getElement("resetData").addEventListener("click", resetLearningData);
   getElement("sound").addEventListener("click", toggleSound);
   getElement("speakWord").addEventListener("click", () => {
-    if (quiz) speakEnglish(spokenWordOf(quiz.questions[quiz.index]));
+    if (quiz) speakWithNotice(spokenWordOf(quiz.questions[quiz.index]));
   });
   getElement("again").addEventListener("click", () => startQuiz(selectedCourse));
   getElement("homeButton").addEventListener("click", returnToCourses);
@@ -1234,8 +1345,11 @@ function handleFeedbackKey(event) {
   getElement("feedbackActions").querySelector("button")?.click();
 }
 
+// 子どもが誤タップしないよう、確認を2回にして、保護者が「けす」と入力したときだけ消す
 function resetLearningData() {
   if (!window.confirm("がくしゅうきろくをすべてけしますか？")) return;
+  const typedWord = window.prompt("ほごしゃの方へ。けすには「けす」と入力してください");
+  if (typedWord !== "けす") return;
   localStorage.removeItem(STORAGE_KEY);
   learningData = defaultData();
   quiz = null;
