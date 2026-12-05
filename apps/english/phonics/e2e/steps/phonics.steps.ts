@@ -56,6 +56,21 @@ Then("選択肢に発音記号は表示されない", async ({ page }) => {
   for (const text of texts) expect(text).not.toContain("/");
 });
 
+Then("各コースにむずかしさと学年のめやすが表示される", async ({ page }) => {
+  await expect(page.locator(`#courses [data-course="${COURSE}"] .course-level`)).toContainText("むずかしさ ★☆☆・小学1年ごろ");
+});
+
+Then("最初の5問は別々のことばになる", async ({ page }) => {
+  const words: string[] = [];
+  for (let index = 0; index < 5; index += 1) {
+    words.push(await page.evaluate<string>("quiz.questions[quiz.index].word"));
+    await clickCorrectChoice(page);
+    await expect(page.locator("#feedback")).toHaveClass(/ok/);
+    await page.locator("#feedbackActions button").first().click();
+  }
+  expect(new Set(words).size).toBe(5);
+});
+
 Then("問題文の下に意味のヒントが表示される", async ({ page }) => {
   await expect(page.locator("#meaningHint")).toBeVisible();
   await expect(page.locator("#meaningHint")).toContainText("意味：");
