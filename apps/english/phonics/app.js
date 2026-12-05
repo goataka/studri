@@ -4,6 +4,8 @@ const STORAGE_KEY = "studri-phonics-v1";
 const SOUND_KEY = `${STORAGE_KEY}-sound`;
 const QUIZ_LENGTH = 10;
 const PASS_STREAK = 3;
+// 10問のうち、はじめからせいかいがこの数以上なら「ごうかく」（3年生がつまずきすぎないよう、1問までのまちがいはゆるす）
+const PASS_SCORE = 9;
 const MAX_WRONG_ENTRIES = 50;
 const MAX_HISTORY_ENTRIES = 50;
 
@@ -616,7 +618,7 @@ function createNextCourseCard(course) {
   summary.textContent = course.summary;
   const progress = document.createElement("p");
   progress.className = "next-course-progress";
-  progress.textContent = `まちがえずにごうかく ${stats.streak} / ${PASS_STREAK}回`;
+  progress.textContent = `ごうかく ${Math.min(stats.streak, PASS_STREAK)} / ${PASS_STREAK}回`;
   const button = createCourseButton("はじめる", "start next-course-start", () => beginCourse(course.id));
   card.append(label, title, summary, progress, button);
   return card;
@@ -693,7 +695,7 @@ function createCourseProgress(stats) {
   progress.className = "course-progress";
   progress.textContent = stats.streak >= PASS_STREAK
     ? "✅ ごうかく！"
-    : `まちがえずにごうかく ${stats.streak} / ${PASS_STREAK}`;
+    : `ごうかく ${stats.streak} / ${PASS_STREAK}回`;
   return progress;
 }
 
@@ -701,7 +703,7 @@ function createChallengeGroup(course, unlocked) {
   if (!unlocked) {
     const lock = document.createElement("p");
     lock.className = "course-lock";
-    lock.textContent = `🔒 チャレンジ：まちがえずにごうかく あと${PASS_STREAK - getStats(course.id).streak}回でひらく`;
+    lock.textContent = `🔒 チャレンジ：あと${PASS_STREAK - getStats(course.id).streak}回ごうかくすると ひらく`;
     return lock;
   }
   const group = document.createElement("div");
@@ -919,6 +921,7 @@ function renderProblem() {
   clearTimeout(advanceTimer);
   locked = false;
   quiz.wrongCount = 0;
+  quiz.questionStartedAt = Date.now();
   const question = quiz.questions[quiz.index] || selectQuestion(quiz.index);
   quiz.questions[quiz.index] = question;
   getElement("questionNo").textContent = quiz.mode === "review"
@@ -1004,7 +1007,7 @@ function updateModeStatus() {
   if (!quiz) return;
   if (quiz.mode === "time") {
     getElement("modeStatus").classList.remove("hidden");
-    const seconds = Math.floor((Date.now() - quiz.started) / 1000);
+    const seconds = Math.floor(answeringSeconds());
     getElement("modeStatus").textContent = `⏱ ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
     return;
   }
@@ -1013,9 +1016,22 @@ function updateModeStatus() {
   getElement("modeStatus").classList.toggle("hidden", quiz.mode === "basic" || quiz.mode === "review");
 }
 
+// 答えを考えている時間だけをはかる（ヒントや答えの画面を見ている時間は数えない）
+function stopAnswerClock() {
+  if (!quiz.questionStartedAt) return;
+  quiz.answerMs = (quiz.answerMs || 0) + Date.now() - quiz.questionStartedAt;
+  quiz.questionStartedAt = null;
+}
+
+function answeringSeconds() {
+  const running = quiz.questionStartedAt ? Date.now() - quiz.questionStartedAt : 0;
+  return ((quiz.answerMs || 0) + running) / 1000;
+}
+
 function judgeAnswer(answer) {
   if (locked || !quiz) return;
   locked = true;
+  stopAnswerClock();
   const question = quiz.questions[quiz.index];
   const isCorrect = answer === question.answer;
   quiz.previousAnswer = answer;
@@ -1059,6 +1075,7 @@ function recordMistake(question, answer) {
 // まちがえた1回目はヒントだけ、2回目か「答えを見る」で答えを出す
 function showFeedback(isCorrect, question) {
   if (isCorrect) renderFeedback("correct", question);
+  else if (quiz.mode === "time" || quiz.mode === "chain") renderFeedback("reveal", question);
   else renderFeedback(quiz.wrongCount >= 2 ? "reveal" : "hint", question);
 }
 
@@ -1161,6 +1178,7 @@ function createFeedbackButton(label, action, className = "") {
 function retryQuestion() {
   closeFeedback();
   locked = false;
+  quiz.questionStartedAt = Date.now();
   renderChoices(quiz.questions[quiz.index]);
   getElement("answers").querySelector("button")?.focus();
   getElement("previousAnswer").classList.remove("hidden");
@@ -1196,13 +1214,12 @@ function finishReview() {
 
 function finishQuiz() {
   clearInterval(modeTimer);
-  const elapsedSeconds = Math.max(1, Math.round((Date.now() - quiz.started) / 1000));
+  const elapsedSeconds = Math.max(1, Math.round(answeringSeconds()));
   const stats = getStats(selectedCourse);
-  if (quiz.mode === "basic") {
-    stats.streak = quiz.correct === QUIZ_LENGTH && !quiz.missed ? stats.streak + 1 : 0;
-    if (quiz.correct === QUIZ_LENGTH && !quiz.missed) {
-      stats.best = stats.best ? Math.min(stats.best, elapsedSeconds) : elapsedSeconds;
-    }
+  if (quiz.mode === "basic" && isPassed()) {
+    // ごうかくの回数（つづけてでなくてよい）。3回でチャレンジがひらく
+    stats.streak += 1;
+    stats.best = stats.best ? Math.min(stats.best, elapsedSeconds) : elapsedSeconds;
   }
   if (quiz.mode === "time" && !quiz.missed) {
     stats.timeBest = stats.timeBest ? Math.min(stats.timeBest, elapsedSeconds) : elapsedSeconds;
@@ -1225,6 +1242,10 @@ function completeHistory() {
   });
 }
 
+function isPassed() {
+  return countOutcomes().first >= PASS_SCORE;
+}
+
 function countOutcomes() {
   const counts = { first: 0, fixed: 0, revealed: 0 };
   quiz.outcomes.forEach((outcome) => { counts[outcome] += 1; });
@@ -1233,9 +1254,10 @@ function countOutcomes() {
 
 function renderResult(stats, elapsedSeconds) {
   showScreen("result");
-  const isPerfect = quiz.correct === QUIZ_LENGTH && !quiz.missed;
   const counts = countOutcomes();
-  const titles = { basic: isPerfect ? "まちがえずに！" : "よくがんばったね！", time: "⏱ タイムアタック", chain: "🔥 れんぞくせいかいチャレンジ" };
+  const isPerfect = counts.first === QUIZ_LENGTH;
+  const passed = counts.first >= PASS_SCORE;
+  const titles = { basic: isPerfect ? "まちがえずに！" : passed ? "ごうかく！" : "よくがんばったね！", time: "⏱ タイムアタック", chain: "🔥 れんぞくせいかいチャレンジ" };
   getElement("resultTitle").textContent = titles[quiz.mode];
   const score = getElement("score");
   score.replaceChildren();
@@ -1247,11 +1269,13 @@ function renderResult(stats, elapsedSeconds) {
   detail.textContent = `直してせいかい ${counts.fixed}問・答えを見た ${counts.revealed}問`;
   score.append(main, detail);
   getElement("resultMessage").textContent = quiz.mode === "basic"
-    ? isPerfect
-      ? `まちがえずにごうかく！（${stats.streak}/${PASS_STREAK}回）その調子ですすもう！`
-      : `ぜんぶ はじめからせいかいすると ごうかくだよ（いま ${stats.streak}/${PASS_STREAK}回）。まちがいノートでふくしゅうしてみよう。`
+    ? passed
+      ? `ごうかく！（${Math.min(stats.streak, PASS_STREAK)}/${PASS_STREAK}回）その調子ですすもう！`
+      : `はじめからせいかいが ${PASS_SCORE}問いじょうで ごうかくだよ（いま ${stats.streak}/${PASS_STREAK}回）。まちがいノートでふくしゅうしてみよう。`
     : quiz.mode === "time"
-      ? `${elapsedSeconds}秒。ベストきろく：${stats.timeBest ?? "--"}秒`
+      ? quiz.missed
+        ? `${elapsedSeconds}秒。まちがいがあったので、ベストきろくにはならないよ。ぜんぶ はじめからせいかいすると きろくになるよ。`
+        : `${elapsedSeconds}秒。ベストきろく：${stats.timeBest}秒`
       : `今回いちばん多くつづいたせいかい：${quiz.bestChain}問。ベストきろく：${stats.chainBest}問`;
   renderAnswerSummary();
   getElement("timeBest").textContent = stats.timeBest ? `${stats.timeBest}秒` : "--";
@@ -1262,7 +1286,7 @@ function renderResult(stats, elapsedSeconds) {
   // まだひらいていないチャレンジは、ボタンを出さずに1行の案内だけにする
   getElement("challengeGrid").classList.toggle("hidden", !unlocked);
   getElement("challengeLock").classList.toggle("hidden", unlocked);
-  getElement("challengeLock").textContent = `🔒 チャレンジ：まちがえずにごうかく あと${PASS_STREAK - stats.streak}回でひらく`;
+  getElement("challengeLock").textContent = `🔒 チャレンジ：あと${PASS_STREAK - stats.streak}回ごうかくすると ひらく`;
   renderCourses();
 }
 

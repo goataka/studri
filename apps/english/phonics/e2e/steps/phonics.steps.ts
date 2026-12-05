@@ -184,6 +184,26 @@ Then("保護者向けのまとめが表示される", async ({ page }) => {
   await expect(page.locator("#parentSummary")).toContainText("まだとき直していないまちがい");
 });
 
+When("1問だけまちがえて直し、のこりの9問をはじめからせいかいする", async ({ page }) => {
+  for (let index = 0; index < 10; index += 1) {
+    if (index === 0) {
+      const answer = await page.evaluate<string>("quiz.questions[quiz.index].answer");
+      await page.locator(`#answers button:not([data-choice="${answer}"])`).first().click();
+      await page.getByRole("button", { name: "もういちど答える" }).click();
+    }
+    await clickCorrectChoice(page);
+    await expect(page.locator("#feedback")).toHaveClass(/ok/);
+    await page.locator("#feedbackActions button").first().click();
+  }
+});
+
+Then("ごうかくとして1回数えられる", async ({ page }) => {
+  await expect(page.locator("#resultTitle")).toHaveText("ごうかく！");
+  await expect(page.locator("#score")).toContainText("はじめからせいかい 9 / 10 問");
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("studri-phonics-v1") || "{}"));
+  expect(saved.stats[COURSE].streak).toBe(1);
+});
+
 When("学習データを確認して初期化する", async ({ page }) => {
   // 確認（confirm）のあと、保護者が「けす」と入力したときだけ消す
   page.on("dialog", (dialog) => dialog.accept(dialog.type() === "prompt" ? "けす" : undefined));
@@ -194,7 +214,7 @@ Then("学習記録が削除される", async ({ page }) => {
   await expect(page.locator("#reviewPanel")).toBeHidden();
   const saved = await page.evaluate(() => localStorage.getItem("studri-phonics-v1"));
   expect(saved).toBeNull();
-  await expect(page.locator(`#courses [data-course="${COURSE}"]`)).toContainText("まちがえずにごうかく 0 / 3");
+  await expect(page.locator(`#courses [data-course="${COURSE}"]`)).toContainText("ごうかく 0 / 3回");
 });
 
 When("挑戦を確認して中断する", async ({ page }) => {
