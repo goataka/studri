@@ -125,11 +125,19 @@ When("最初の誤答を解き直して正解する", async ({ page }) => {
 });
 
 Then("解き直しが完了扱いになる", async ({ page }) => {
-  await expect(page.locator("#reviewList .review-item").first()).toContainText("とき直しずみ");
+  // とき直しずみの項目は下にまとめられるので、状態のついた項目で確認する
+  await expect(page.locator("#reviewList .review-item.is-reviewed").first()).toContainText("とき直しずみ");
+  await expect(page.locator("#reviewList .review-item").last()).toHaveClass(/is-reviewed/);
+});
+
+Then("保護者向けのまとめが表示される", async ({ page }) => {
+  await expect(page.locator("#parentSummary")).toContainText("ごうかくしたコース：0 / 16");
+  await expect(page.locator("#parentSummary")).toContainText("まだとき直していないまちがい");
 });
 
 When("学習データを確認して初期化する", async ({ page }) => {
-  page.once("dialog", (dialog) => dialog.accept());
+  // 確認（confirm）のあと、保護者が「けす」と入力したときだけ消す
+  page.on("dialog", (dialog) => dialog.accept(dialog.type() === "prompt" ? "けす" : undefined));
   await page.locator("#resetData").click();
 });
 
