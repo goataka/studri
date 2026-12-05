@@ -1237,3 +1237,16 @@ main {
 
 /* 点数は「はじめからせいかい」と「10 / 10 問」の間でだけ改行する */
 .score-main { word-break: keep-all; }
+
+/* 問題カードの答えるところ */
+.card-blank {
+  display: inline-block;
+  min-width: 1.4em;
+  margin: 0 0.1em;
+  padding: 0 0.15em;
+  border: 3px dashed #e0904a;
+  border-radius: 10px;
+  background: #fff4e6;
+  color: #c0621f;
+  line-height: 1.3;
+}
