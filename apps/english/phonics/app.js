@@ -254,8 +254,7 @@ function buildLetterQuestions(course) {
       answer: letter,
       choices: [letter, ...distractors],
       explanation: `${example.word} は ${letter} の音で始まることばだよ。`,
-      hint: `${example.word}（${example.kana}）のはじめの音を、ローマ字で考えてみよう。`,
-      letterSound: true,
+      hint: `${example.word} のはじめの音は「${example.split.split("・")[0].replace("(ッ)", "")}」だよ。その音を表す文字をさがそう。`,
     });
     questions.push({
       level: 1,
@@ -265,7 +264,7 @@ function buildLetterQuestions(course) {
       answer: soundAnswer,
       choices: [soundAnswer, ...distractors.map((other) => phonicsLetterSounds[other])],
       explanation: `${letter} の音は ${kanaOfLetter(letter)} だよ。れい：${example.word}（${example.kana}）。`,
-      hint: `${example.word}（${example.kana}）のはじめの音だよ。`,
+      hint: `🔈で ${example.word} をきいて、はじめの音だけをまねして言ってみよう。`,
     });
   });
   return questions;
@@ -279,40 +278,33 @@ for (const course of alphabetLetterCourses) {
 }
 delete questionBank.alphabet;
 
-// ヒント：よみごとに、日本で身近なカタカナえいごのれいと音のくぎりを示す
-const soundExampleWords = {
-  "ア": "アップル", "エ": "エッグタルト", "イ": "インターネット", "オ": "オレンジ",
-  "ウ": "ウィンナー", "アイ": "アイス", "エイ": "ケーキ", "オウ": "ホーム",
-  "オイ": "コイン", "アウ": "カウンター", "イー": "ティー", "ウー": "スープ",
-  "ユー": "ユーモア", "ア（弱く）": "アバウト", "ア（弱い）": "カップ",
-  "ブ": "ブログ", "ク": "クッキー", "グ": "グッズ", "ドゥ": "ドリンク",
-  "ヌ": "ヌードル", "プ": "プレゼント", "ス": "スマホ", "ズ": "ズーム",
-  "フ": "フィレオフィッシュ", "ハ": "ハンバーガー", "ム": "ムービー", "ル": "ルール",
-  "ヴ": "ヴァイオリン", "ジュ": "ジュース", "シュ": "シュークリーム", "チ": "チキン",
-  "ユ": "ユニフォーム", "トゥ": "トゥモロー", "ング": "リング", "クゥ": "クイズ",
-  "クス": "ボックス", "ス（したさきを歯のあいだに）": "サンクス", "ズ（したさきを歯のあいだに）": "ブラザー",
+// まちがえたときのヒント：コースのコツと、その問題で何を見るか（答えのカタカナは書かない）
+const courseTips = {
+  "alphabet-4": "母音は口の形で音がかわるよ。口を大きくあけるか、小さくするかを考えよう。",
+  "alphabet-1": "はじめの音だけを、みじかく言ってみよう。",
+  "alphabet-2": "はじめの音だけを、みじかく言ってみよう。",
+  "alphabet-3": "はじめの音だけを、みじかく言ってみよう。",
+  "short-vowels": "みじかい母音は口の形で聞き分けよう。a は口を大きく、u は小さくして短く言うよ。",
+  "consonant-teams": "sh・ch・th・ph・ng・ck は、2つの文字で1つの音になるよ。",
+  "silent-e": "おわりの e は読まないよ。前の母音を、アルファベットの名前の音で読もう（a→エイ、i→アイ、o→オウ、u→ユー）。",
+  "vowel-teams": "母音が2つならぶと、1つの音になるよ。はじめの母音の名前の音になることが多いよ。",
+  "consonant-blends": "2つの子音を、間に母音を入れずにつなげて言おう。",
+  "consonant-exceptions": "読まない文字（k・w・b）や、よみかたがかわる文字（c・g・s・y）に気をつけよう。",
+  "vowel-teams-2": "母音のペアは、つづりごとに音がきまっているよ。",
+  "r-vowels": "母音のあとに r がつくと、音がのびるよ（ar・er・ir・ur→アー、or→オー、air・are→エア）。",
+  "silent-e-2": "おわりの e は読まないよ。前の母音を、アルファベットの名前の音で読もう。",
+  "tricky-1": "ルールどおりに読めないことばだよ。🔈できいて、音でおぼえよう。",
+  "tricky-2": "ルールどおりに読めないことばだよ。🔈できいて、音でおぼえよう。",
+  "tricky-3": "ルールどおりに読めないことばだよ。🔈できいて、音でおぼえよう。",
 };
-const exampleSyllables = {
-  "アップル": "ア(ッ)・プ・ル", "エッグタルト": "エ(ッ)・グ・トゥ・ア・ル・トゥ・オ",
-  "インターネット": "イ・ン・トゥ・アー・ヌ・エ(ッ)・トゥ・オ", "オレンジ": "オ・ル・エ・ン・ジュ・イ",
-  "ウィンナー": "ウ・ィ・ン・ヌ・アー", "アイス": "ア・イ・ス", "ケーキ": "ク・エー・ク・イ",
-  "ホーム": "ハ・オー・ム", "コイン": "ク・オ・イ・ン", "カウンター": "ク・ア・ウ・ン・トゥ・アー",
-  "ティー": "トゥ・イー", "スープ": "スー・プ", "ユーモア": "ユー・ム・オ・ア",
-  "ブログ": "ブ・ル・オ・グ", "クッキー": "ク(ッ)・ク・イー", "グッズ": "グ(ッ)・ズ",
-  "ドリンク": "ドゥ・オ・ル・イ・ン・ク", "ヌードル": "ヌー・ドゥ・オ・ル", "プレゼント": "プ・ル・エ・ズ・エ・ン・トゥ・オ",
-  "スマホ": "ス・ム・ア・ハ・オ", "ズーム": "ズー・ム", "フィレオフィッシュ": "フ・ィ・ル・エ・オ・フ・ィ(ッ)・シュ",
-  "ハンバーガー": "ハ・ン・ブ・アー・グ・アー", "ムービー": "ムー・ブ・イー", "ルール": "ルー・ル",
-  "ヴァイオリン": "ヴ・ア・イ・オ・ル・イ・ン", "ジュース": "ジュー・ス", "シュークリーム": "シュー・ク・ル・イー・ム",
-  "チキン": "チ・ク・イ・ン", "ユニフォーム": "ユ・ヌ・イ・フ・ォー・ム", "トゥモロー": "トゥ・ム・オ・ル・オー",
-  "リング": "ル・イ・ン・グ", "クイズ": "ク・イ・ズ", "カップ": "ク・ア(ッ)・プ", "アバウト": "ア・ブ・ア・ウ・トゥ・オ",
-  "ボックス": "ブ・オ(ッ)・ク・ス", "サンクス": "ス・ア・ン・ク・ス", "ブラザー": "ブ・ル・ア・ズ・アー",
-};
-// まちがえたときのヒント（答えのカタカナそのものは書かない）
-function buildHint(question) {
+
+function buildHint(question, courseId) {
   if (question.hint) return question.hint;
-  const example = soundExampleWords[kanaOfAnswer(question.answer)];
-  if (example) return `「${example}」（${exampleSyllables[example]}）にも出てくる音だよ。`;
-  return "つづりと意味をよく見て、もういちど考えてみよう。";
+  if (phonicsLetterSounds[question.answer] && question.card) return "おわりの文字は、音を出さないよ。";
+  const listen = question.reading
+    ? `🔈で ${question.word} をきいてみよう。`
+    : `🔈で ${question.word} をきいて、「？」のところの音をさがそう。`;
+  return `${courseTips[courseId] || ""}${listen}`;
 }
 
 
@@ -320,6 +312,7 @@ function buildPatternQuestions(lesson) {
   return lesson.rows.map((row, index) => ({
     level: Math.min(3, Math.floor((index * 4) / lesson.rows.length)),
     prompt: `${row.word} の ${row.pattern} の音はどれ？`,
+    pattern: row.pattern,
     word: row.word,
     focus: row.focus,
     answer: row.sound,
@@ -348,13 +341,32 @@ for (const lesson of trickyWordLessons) {
   questionBank[lesson.id] = buildTrickyQuestions(lesson);
 }
 
+// 「おなじつづり・おなじ音のことば」：つづりと音の両方が同じことばだけをならべる
+function spellingOf(question) {
+  if (question.pattern) return question.pattern;
+  const letter = question.prompt.match(/^文字 ([a-z]+) の音/);
+  if (letter) return letter[1];
+  const named = question.prompt.match(/の ?(?:母音 )?([a-z_]+) (?:が|の音|は)/);
+  if (named) return named[1];
+  if (/のはじめの音を表す文字は/.test(question.prompt)) return question.answer;
+  if (/のはじめの音はどれ/.test(question.prompt)) return question.word[0];
+  if (/のさいごの音はどれ/.test(question.prompt)) return question.word.at(-1);
+  if (/まんなかの音に合う文字は/.test(question.prompt)) return question.answer;
+  if (/まんなかの音はどれ/.test(question.prompt)) return question.word[1];
+  return null;
+}
+
+function sameSoundKey(question) {
+  if (question.reading || question.card && !question.card.includes("・") && question.card !== question.word) return null;
+  const spelling = spellingOf(question);
+  return spelling ? `${spelling}|${soundLabelOf(question.answer)}` : null;
+}
+
 const wordsBySound = new Map();
 for (const pool of Object.values(questionBank)) {
   for (const question of pool) {
-    if (!wordInfo[question.word]) continue;
-    // 「まんなかの文字」「発音しない文字」などの文字の問題は、音の例にふくめない
-    if (phonicsLetterSounds[question.answer] && !question.letterSound) continue;
-    const key = soundLabelOf(question.answer);
+    const key = sameSoundKey(question);
+    if (!key || !wordInfo[question.word]) continue;
     if (!wordsBySound.has(key)) wordsBySound.set(key, new Set());
     wordsBySound.get(key).add(question.word);
   }
@@ -1005,7 +1017,7 @@ function renderFeedback(state, question) {
     const hint = document.createElement("p");
     hint.className = "feedback-hint";
     hint.append("ヒント：");
-    appendPhonicsText(hint, buildHint(question));
+    appendPhonicsText(hint, buildHint(question, selectedCourse));
     content.append(hint);
     primary = createFeedbackButton("もういちど答える", retryQuestion);
     actions.append(primary, createFeedbackButton("答えを見る", () => renderFeedback("reveal", question), "secondary"));
@@ -1032,13 +1044,13 @@ function renderFeedback(state, question) {
 }
 
 function createSoundExamples(question) {
-  const words = [...(wordsBySound.get(soundLabelOf(question.answer)) || [])]
+  const words = [...(wordsBySound.get(sameSoundKey(question)) || [])]
     .filter((word) => word !== question.word)
     .slice(0, 3);
   if (!words.length) return null;
   const examples = document.createElement("p");
   examples.className = "sound-examples";
-  examples.textContent = `おなじ音のほかのことば：${words.map((word) => `${word}（${wordInfo[word].kana}）`).join("・")}`;
+  examples.textContent = `おなじつづり・おなじ音のことば：${words.map((word) => `${word}（${wordInfo[word].kana}）`).join("・")}`;
   return examples;
 }
 
