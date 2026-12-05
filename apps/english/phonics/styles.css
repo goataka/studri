@@ -22,7 +22,6 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  padding-bottom: 58px;
   background:
     radial-gradient(ellipse at 4% 8%, rgb(222 237 216 / 76%), transparent 34rem),
     radial-gradient(ellipse at 94% 86%, rgb(255 226 195 / 54%), transparent 31rem),
@@ -293,6 +292,7 @@ main {
 
 .courses {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   padding: 4px 0;
 }
@@ -473,13 +473,14 @@ main {
 }
 
 .course-tools-group {
-  display: grid;
+  display: flex;
   flex: 0 0 auto;
-  gap: 4px;
-  justify-items: start;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.course-log {
+.course-log,
+.course-rule {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -495,7 +496,8 @@ main {
   white-space: nowrap;
 }
 
-.course-log:hover {
+.course-log:hover,
+.course-rule:hover {
   border-color: #92b67e;
   background: #e8efdf;
 }
@@ -766,11 +768,7 @@ main {
 }
 
 .site-footer {
-  position: fixed;
-  z-index: 5;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  margin-top: 32px;
   padding: 12px;
   border-top: 1px solid rgb(82 111 81 / 15%);
   background: rgb(247 247 239 / 94%);
@@ -1167,4 +1165,26 @@ main {
 
 .intro-words .speak { margin: 0; }
 
-.course-rule { border: 0; background: none; color: #426d4f; font-weight: 800; cursor: pointer; }
+
+
+/* 正解画面の「もっと見る」 */
+.feedback-more { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+
+.feedback-more > summary { cursor: pointer; font-weight: 800; }
+
+.feedback-more p { margin: 6px 0 0; }
+
+/* ホーム：このアプリについて */
+.about { margin-top: 20px; color: var(--muted); }
+
+.about > summary { cursor: pointer; font-weight: 800; }
+
+.course-progress { color: var(--muted); font-size: 0.85rem; font-weight: 800; }
+
+.challenge-lock { margin: 16px 0 0; color: #899187; font-size: 0.9rem; }
+
+.mode-status:empty { display: none; }
+
+
+/* コースはまとまりごとにたたむので、コースどうしをつなぐ線は出さない */
+.course::after { content: none; }
