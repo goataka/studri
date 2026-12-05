@@ -88,6 +88,9 @@ const letterExampleWords = {
   r: "robot", s: "sun", t: "tomato", u: "umbrella", v: "violin", w: "watch", y: "yo-yo", z: "zoo",
 };
 
+// アルファベットの母音コースは、れいのことばが5つしかないので、はじめの音の問題を足す
+const extraVowelWords = { a: "ant", e: "elephant", i: "igloo", o: "octopus", u: "up" };
+
 // コースの難しさ（★1〜3）と、学年のめやす。おとなが確認しやすいよう、コースごとに決めて書く
 const courseDifficulty = {
   "alphabet-4": { stars: 1, grade: "小学1年ごろ" },
@@ -120,20 +123,20 @@ const courses = [
 
 const questionBank = {
   alphabet: [
-    { level: 0, prompt: "sun のはじめの音はどれ？", word: "sun", focus: [0, 0], answer: "/s/", choices: ["/s/", "/m/", "/t/", "/f/"], explanation: "sun は ス の音で始まるよ。S の音を思い出そう。" },
-    { level: 0, prompt: "map のはじめの音はどれ？", word: "map", focus: [0, 0], answer: "/m/", choices: ["/m/", "/n/", "/b/", "/p/"], explanation: "map は ム の音で始まるよ。くちびるをとじて出す音だよ。" },
-    { level: 0, prompt: "fish のはじめの音はどれ？", word: "fish", focus: [0, 0], answer: "/f/", choices: ["/f/", "/v/", "/s/", "/h/"], explanation: "fish は フ の音で始まるよ。" },
-    { level: 0, prompt: "dog のはじめの音はどれ？", word: "dog", focus: [0, 0], answer: "/d/", choices: ["/d/", "/b/", "/g/", "/t/"], explanation: "dog は ドゥ の音で始まるよ。" },
-    { level: 1, prompt: "bag のはじめの音を表す文字は？", word: "bag", focus: [0, 0], answer: "b", choices: ["b", "d", "p", "g"], explanation: "bag は b の音で始まることば。文字 b が ブ を表すよ。" },
-    { level: 1, prompt: "kite のはじめの音を表す文字は？", word: "kite", focus: [0, 0], answer: "k", choices: ["k", "h", "t", "g"], explanation: "kite は ク の音で始まるよ。ここでは k がその音を表すよ。" },
-    { level: 2, prompt: "van のはじめの音はどれ？", word: "van", focus: [0, 0], answer: "/v/", choices: ["/v/", "/f/", "/w/", "/b/"], explanation: "van は ヴ の音で始まるよ。f の音とくべつしてみよう。" },
-    { level: 2, prompt: "zip のはじめの音を表す文字は？", word: "zip", focus: [0, 0], answer: "z", choices: ["z", "s", "j", "x"], explanation: "zip は ズ の音で始まるよ。文字 z の音だね。" },
-    { level: 3, prompt: "queen のはじめの音の組み合わせは？", word: "queen", focus: [0, 1], answer: "qu", choices: ["qu", "kw", "q", "ch"], explanation: "queen のはじめの音は ク・ウ。つづりでは qu の2文字がその音を表すよ。" },
-    { level: 3, prompt: "box のさいごの音はどれ？", word: "box", focus: [2, 3], answer: "/ks/", choices: ["/ks/", "/s/", "/z/", "/k/"], explanation: "box の x はおわりで クス の音を表すよ。" },
-    { level: 0, prompt: "red のはじめの音を表す文字は？", word: "red", focus: [0, 0], answer: "r", choices: ["r", "h", "w", "d"], explanation: "red は r の音で始まることばだよ。" },
-    { level: 1, prompt: "top のはじめの音はどれ？", word: "top", focus: [0, 0], answer: "/t/", choices: ["/t/", "/d/", "/p/", "/k/"], explanation: "top は トゥ の音で始まるよ。" },
-    { level: 2, prompt: "jam のはじめの音を表す文字は？", word: "jam", focus: [0, 0], answer: "j", choices: ["j", "g", "y", "c"], explanation: "jam は ジュ の音で始まるよ。文字 j が使われるね。" },
-    { level: 3, prompt: "yes のはじめの音はどれ？", word: "yes", focus: [0, 0], answer: "/j/", choices: ["/j/", "/dʒ/", "/i/", "/w/"], explanation: "yes の y は ユ の音だよ。" },
+    { level: 0, prompt: "sun のはじめの音はどれ？", word: "sun", focus: [0, 0], answer: "/s/", choices: ["/s/", "/m/", "/t/", "/f/"], explanation: "sun の s は「ス」の音だよ。" },
+    { level: 0, prompt: "map のはじめの音はどれ？", word: "map", focus: [0, 0], answer: "/m/", choices: ["/m/", "/n/", "/b/", "/p/"], explanation: "map の m は「ム」の音だよ。くちびるをとじて出す音だよ。" },
+    { level: 0, prompt: "fish のはじめの音はどれ？", word: "fish", focus: [0, 0], answer: "/f/", choices: ["/f/", "/v/", "/s/", "/h/"], explanation: "fish の f は「フ」の音だよ。上の歯を下のくちびるに軽くあてるよ。" },
+    { level: 0, prompt: "dog のはじめの音はどれ？", word: "dog", focus: [0, 0], answer: "/d/", choices: ["/d/", "/b/", "/g/", "/t/"], explanation: "dog の d は「ドゥ」の音だよ。" },
+    { level: 1, prompt: "bag のはじめの音を表す文字は？", word: "bag", focus: [0, 0], answer: "b", choices: ["b", "d", "p", "g"], explanation: "bag のはじめの「ブ」の音は、文字 b で表すよ。" },
+    { level: 1, prompt: "kite のはじめの音を表す文字は？", word: "kite", focus: [0, 0], answer: "k", choices: ["k", "h", "t", "g"], explanation: "kite のはじめの「ク」の音は、文字 k で表すよ。" },
+    { level: 2, prompt: "van のはじめの音はどれ？", word: "van", focus: [0, 0], answer: "/v/", choices: ["/v/", "/f/", "/w/", "/b/"], explanation: "van の v は「ヴ」の音だよ。f の「フ」に声をつけた音だよ。" },
+    { level: 2, prompt: "zip のはじめの音を表す文字は？", word: "zip", focus: [0, 0], answer: "z", choices: ["z", "s", "j", "x"], explanation: "zip のはじめの「ズ」の音は、文字 z で表すよ。" },
+    { level: 3, prompt: "queen のはじめの音の組み合わせは？", word: "queen", focus: [0, 1], answer: "qu", choices: ["qu", "kw", "q", "ch"], explanation: "queen のはじめの「ク・ウ」の音は、qu の2文字で表すよ。" },
+    { level: 3, prompt: "box のさいごの音はどれ？", word: "box", focus: [2, 3], answer: "/ks/", choices: ["/ks/", "/s/", "/z/", "/k/"], explanation: "box の x は「クス」の音だよ。" },
+    { level: 0, prompt: "red のはじめの音を表す文字は？", word: "red", focus: [0, 0], answer: "r", choices: ["r", "h", "w", "d"], explanation: "red のはじめの「ル」の音は、文字 r で表すよ。" },
+    { level: 1, prompt: "top のはじめの音はどれ？", word: "top", focus: [0, 0], answer: "/t/", choices: ["/t/", "/d/", "/p/", "/k/"], explanation: "top の t は「トゥ」の音だよ。" },
+    { level: 2, prompt: "jam のはじめの音を表す文字は？", word: "jam", focus: [0, 0], answer: "j", choices: ["j", "g", "y", "c"], explanation: "jam のはじめの「ジュ」の音は、文字 j で表すよ。" },
+    { level: 3, prompt: "yes のはじめの音はどれ？", word: "yes", focus: [0, 0], answer: "/j/", choices: ["/j/", "/dʒ/", "/i/", "/w/"], explanation: "yes の y は「ユ」の音だよ。" },
   ],
   "short-vowels": [
     { level: 0, prompt: "cat の母音 a の音はどれ？", word: "cat", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɪ/", "/ʊ/"], explanation: "cat の a は、口を大きくあけて言う ア の音だよ。" },
@@ -156,25 +159,25 @@ const questionBank = {
     { level: 1, prompt: "this の th が表すはじめの音は？", word: "this", focus: [0, 0], answer: "/ð/", choices: ["/ð/", "/θ/", "/d/", "/v/"], explanation: "this の th は声を出す ズ（声の音） の音だよ。" },
     { level: 1, prompt: "phone の ph が表すはじめの音は？", word: "phone", focus: [0, 0], answer: "/f/", choices: ["/f/", "/p/", "/h/", "/v/"], explanation: "ph は フ の音を表すつづりだよ。" },
     { level: 1, prompt: "white の wh が表すはじめの音は？", word: "white", focus: [0, 0], answer: "/w/", choices: ["/w/", "/h/", "/f/", "/v/"], explanation: "white の wh は ウ の音だよ。カタカナでは「ホワイト」と書くけれど、英語では ウ に近い音だよ。" },
-    { level: 2, prompt: "ring の ng が表すさいごの音は？", word: "ring", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/k/"], explanation: "ng はおわりで ング の音を表すことがあるよ。" },
-    { level: 2, prompt: "duck の ck が表すさいごの音は？", word: "duck", focus: [2, 2], answer: "/k/", choices: ["/k/", "/s/", "/tʃ/", "/g/"], explanation: "ck は2文字で ク の音を表すよ。" },
+    { level: 2, prompt: "ring の ng が表すさいごの音は？", word: "ring", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/k/"], explanation: "ring の ng は「ング」の音だよ。" },
+    { level: 2, prompt: "duck の ck が表すさいごの音は？", word: "duck", focus: [2, 2], answer: "/k/", choices: ["/k/", "/s/", "/tʃ/", "/g/"], explanation: "duck の ck は「ク」の音だよ。2文字で1つの音だよ。" },
     { level: 3, prompt: "shop の sh が表すはじめの音は？", word: "shop", focus: [0, 0], answer: "/ʃ/", choices: ["/ʃ/", "/tʃ/", "/ʒ/", "/s/"], explanation: "shop の sh は シュ の音だよ。" },
     { level: 3, prompt: "chat の ch が表すはじめの音は？", word: "chat", focus: [0, 0], answer: "/tʃ/", choices: ["/tʃ/", "/ʃ/", "/k/", "/h/"], explanation: "chat の ch は チ の音だよ。" },
-    { level: 1, prompt: "bath の th が表すさいごの音は？", word: "bath", focus: [2, 2], answer: "/θ/", choices: ["/θ/", "/ð/", "/t/", "/f/"], explanation: "bath の th は声を出さない ス（息の音） の音だよ。" },
-    { level: 2, prompt: "sing の ng が表すさいごの音は？", word: "sing", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/dʒ/"], explanation: "sing の ng は ング の音だよ。" },
+    { level: 1, prompt: "bath の th が表すさいごの音は？", word: "bath", focus: [2, 2], answer: "/θ/", choices: ["/θ/", "/ð/", "/t/", "/f/"], explanation: "bath の th は「ス（息の音）」の音だよ。声を出さずに言うよ。" },
+    { level: 2, prompt: "sing の ng が表すさいごの音は？", word: "sing", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/dʒ/"], explanation: "sing の ng は「ング」の音だよ。" },
   ],
   "silent-e": [
     { level: 0, prompt: "cap に e をつけた cape の a はどの音？", word: "cape", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/e/", "/ɑː/"], explanation: "おわりの e は発音しないけれど、a をアルファベットの名前に近い エイ にするよ。" },
     { level: 0, prompt: "kit に e をつけた kite の i はどの音？", word: "kite", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "おわりの e で i が アイ の音になるよ。" },
     { level: 0, prompt: "hop に e をつけた hope の o はどの音？", word: "hope", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ɔː/", "/ʌ/"], explanation: "おわりの e で o が オウ の音になるよ。" },
     { level: 1, prompt: "cub に e をつけた cube の u はどの音？", word: "cube", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/uː/"], explanation: "おわりの e で u が ユー の音になることばがあるよ。" },
-    { level: 1, prompt: "mad と made。おわりで発音しない文字は？", word: "made", card: "mad？", answer: "e", choices: ["e", "a", "d", "m"], explanation: "made のさいごの e は発音しないサイレントeだよ。" },
-    { level: 1, prompt: "not と note。おわりで発音しない文字は？", word: "note", card: "not？", answer: "e", choices: ["e", "o", "t", "n"], explanation: "note のさいごの e は発音しないよ。o の音がかわる合図だね。" },
+    { level: 1, prompt: "made の中で、音を出さない文字は？", word: "made", card: "made", answer: "e", choices: ["e", "a", "d", "m"], hint: "音のくぎり（ム・エ・イ・ドゥ・オ）を見て、音に出てこない文字をさがそう。", explanation: "made のさいごの e は音を出さないよ。そのかわり、a が「エイ」の音になるよ。" },
+    { level: 1, prompt: "note の中で、音を出さない文字は？", word: "note", card: "note", answer: "e", choices: ["e", "o", "t", "n"], hint: "音のくぎり（ヌ・オ・ウ・トゥ・オ）を見て、音に出てこない文字をさがそう。", explanation: "note のさいごの e は音を出さないよ。そのかわり、o が「オウ」の音になるよ。" },
     { level: 2, prompt: "fin と fine。fine の i はどの音？", word: "fine", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "おわりの e で、i が アイ の音になるよ。" },
-    { level: 2, prompt: "pet と Pete。Pete の e はどの音？", word: "Pete", focus: [1, 1], answer: "/iː/", choices: ["/iː/", "/e/", "/eɪ/", "/aɪ/"], explanation: "おわりの e で、e が イー の音になるよ。" },
+    { level: 2, prompt: "hug と huge。huge の u はどの音？", word: "huge", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/uː/", "/ʊ/"], explanation: "おわりの e で、u が「ユー」の音になるよ。" },
     { level: 3, prompt: "tap と tape。tape の a はどの音？", word: "tape", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/e/", "/aɪ/"], explanation: "おわりの e で、a が エイ の音になるよ。" },
     { level: 3, prompt: "cut と cute。cute の u はどの音？", word: "cute", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/aɪ/"], explanation: "cute の u は ユー の音。さいごの e は発音しないよ。" },
-    { level: 2, prompt: "hop と hope。hope の o はどの音？", word: "hope", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ʌ/", "/ɔɪ/"], explanation: "hope の o は オウ。おわりの e が合図だよ。" },
+    { level: 2, prompt: "pin と pine。pine の i はどの音？", word: "pine", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "おわりの e で、i が「アイ」の音になるよ。" },
     { level: 3, prompt: "rid と ride。ride の i はどの音？", word: "ride", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "ride の i は アイ の音だよ。" },
   ],
   "vowel-teams": [
@@ -189,7 +192,7 @@ const questionBank = {
     { level: 3, prompt: "cloud の ou が表す母音の音は？", word: "cloud", focus: [2, 3], answer: "/aʊ/", choices: ["/aʊ/", "/oʊ/", "/uː/", "/ɔɪ/"], explanation: "cloud の ou は アウ の音を表すよ。" },
     { level: 3, prompt: "train の ai が表す母音の音は？", word: "train", focus: [2, 3], answer: "/eɪ/", choices: ["/eɪ/", "/aɪ/", "/æ/", "/e/"], explanation: "train の ai は エイ の音だよ。" },
     { level: 2, prompt: "day の ay が表す母音の音は？", word: "day", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/aɪ/", "/iː/"], explanation: "day の ay は エイ の音を表すよ。" },
-    { level: 3, prompt: "book の oo が表す母音の音は？", word: "book", focus: [1, 1], answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/əʊ/", "/ɪ/"], explanation: "book の oo は短い ウ の音だよ。" },
+    { level: 3, prompt: "foot の oo が表す母音の音は？", word: "foot", focus: [1, 1], answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/oʊ/", "/ɪ/"], explanation: "foot の oo は book と同じ、短い「ウ」の音だよ。" },
   ],
 };
 
@@ -219,6 +222,21 @@ function buildCard(question) {
   const [start, end] = question.focus;
   const tail = syllables[end].endsWith("(ッ)") ? "(ッ)" : "";
   return [...syllables.slice(0, start), `？${tail}`, ...syllables.slice(end + 1)].join("・");
+}
+
+// 問題カードの「？」をわくで囲んで、答えるところをはっきりさせる
+function appendCardText(element, text) {
+  text.split(/(？)/).forEach((part) => {
+    if (part === "？") {
+      const blank = document.createElement("span");
+      blank.className = "card-blank";
+      blank.textContent = "？";
+      blank.setAttribute("aria-label", "ここを答える");
+      element.append(blank);
+    } else if (part) {
+      element.append(part);
+    }
+  });
 }
 
 function pickDistinct(candidates, count, keyOf) {
@@ -253,7 +271,7 @@ function buildLetterQuestions(course) {
       focus: [0, 0],
       answer: letter,
       choices: [letter, ...distractors],
-      explanation: `${example.word} は ${letter} の音で始まることばだよ。`,
+      explanation: `${example.word} のはじめの「${kanaOfLetter(letter)}」の音は、文字 ${letter} で表すよ。`,
       hint: `${example.word} のはじめの音は「${example.split.split("・")[0].replace("(ッ)", "")}」だよ。その音を表す文字をさがそう。`,
     });
     questions.push({
@@ -263,7 +281,7 @@ function buildLetterQuestions(course) {
       card: example.word,
       answer: soundAnswer,
       choices: [soundAnswer, ...distractors.map((other) => phonicsLetterSounds[other])],
-      explanation: `${letter} の音は ${kanaOfLetter(letter)} だよ。れい：${example.word}（${example.kana}）。`,
+      explanation: `文字 ${letter} は「${kanaOfLetter(letter)}」の音だよ。れい：${example.word}（${example.kana}）。`,
       hint: `🔈で ${example.word} をきいて、はじめの音だけをまねして言ってみよう。`,
     });
   });
@@ -275,6 +293,20 @@ for (const course of alphabetLetterCourses) {
     ...questionBank.alphabet.filter((question) => legacyAlphabetCourse[question.word] === course.id),
     ...buildLetterQuestions(course),
   ];
+  if (course.id === "alphabet-4") {
+    Object.entries(extraVowelWords).forEach(([letter, word]) => {
+      questionBank[course.id].push({
+        level: 2,
+        prompt: `${word} のはじめの音を表す文字は？`,
+        word,
+        focus: [0, 0],
+        answer: letter,
+        choices: [letter, ...course.letters.filter((other) => other !== letter).slice(0, 3)],
+        explanation: `${word} のはじめの「${kanaOfLetter(letter)}」の音は、文字 ${letter} で表すよ。`,
+        hint: `${word} のはじめの音は「${kanaOfLetter(letter)}」だよ。その音を表す文字をさがそう。`,
+      });
+    });
+  }
 }
 delete questionBank.alphabet;
 
@@ -335,7 +367,7 @@ function buildPatternQuestions(lesson) {
     focus: row.focus,
     answer: row.sound,
     choices: [row.sound, ...row.others],
-    explanation: `${row.word} の ${row.pattern} は「${phonicsSounds[row.sound] || row.sound}」と読むよ。`,
+    explanation: `${row.word} の ${row.pattern} は「${phonicsSounds[row.sound] || row.sound}」の音だよ。`,
   }));
 }
 
@@ -909,11 +941,12 @@ function renderProblem() {
     picture.height = 96;
     wordCard.append(picture);
   }
-  wordCard.append(document.createTextNode(buildCard(question)));
+  appendCardText(wordCard, buildCard(question));
   wordCard.dataset.word = question.word;
   const meaningHint = getElement("meaningHint");
   const info = wordInfo[question.word];
-  meaningHint.textContent = info ? `意味：${info.meaning}` : "";
+  // トリッキーワーズは、意味が読み方の手がかりになるので、答えたあとに出す
+  meaningHint.textContent = info && !question.reading ? `意味：${info.meaning}` : "";
   meaningHint.classList.toggle("hidden", !info);
   const previousAnswer = getElement("previousAnswer");
   previousAnswer.replaceChildren();
