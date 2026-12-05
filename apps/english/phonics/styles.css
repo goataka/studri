@@ -1205,3 +1205,35 @@ main {
 
 /* コースはまとまりごとにたたむので、コースどうしをつなぐ線は出さない */
 .course::after { content: none; }
+
+/* 問題画面の上の行：モード名が「コースにもどる」と重ならないよう、2行目に出す */
+.quiz-head { flex-wrap: wrap; }
+
+.mode-title {
+  position: static;
+  flex-basis: 100%;
+  order: 3;
+  text-align: center;
+  transform: none;
+}
+
+/* 結果画面のチャレンジ：説明・ベスト・ボタンを縦にならべる */
+.challenge-grid .challenge {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+
+.challenge-grid .challenge small { color: var(--muted); }
+
+/* まちがいノート・結果の発音記号（文字）を同じ行に出す */
+.review-item .phonics-pronunciation,
+.review-item .phonics-letter,
+.summary-answer .phonics-pronunciation { display: inline; }
+
+/* 「つぎはこのコース」の名前は、むりに改行しない */
+.next-course h3 { font-size: clamp(1.05rem, 5vw, 1.35rem); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 点数は「はじめからせいかい」と「10 / 10 問」の間でだけ改行する */
+.score-main { word-break: keep-all; }
