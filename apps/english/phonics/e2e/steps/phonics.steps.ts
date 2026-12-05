@@ -85,6 +85,21 @@ Then("選択肢に発音記号は表示されない", async ({ page }) => {
   for (const text of texts) expect(text).not.toContain("/");
 });
 
+Then("各コースにむずかしさと学年のめやすが表示される", async ({ page }) => {
+  await expect(page.locator(`#courses [data-course="${COURSE}"] .course-level`)).toContainText("むずかしさ ★☆☆・小学1年ごろ");
+});
+
+Then("最初の5問は別々のことばになる", async ({ page }) => {
+  const words: string[] = [];
+  for (let index = 0; index < 5; index += 1) {
+    words.push(await page.evaluate<string>("quiz.questions[quiz.index].word"));
+    await clickCorrectChoice(page);
+    await expect(page.locator("#feedback")).toHaveClass(/ok/);
+    await page.locator("#feedbackActions button").first().click();
+  }
+  expect(new Set(words).size).toBe(5);
+});
+
 Then("問題文の下に意味のヒントが表示される", async ({ page }) => {
   await expect(page.locator("#meaningHint")).toBeVisible();
   await expect(page.locator("#meaningHint")).toContainText("意味：");
@@ -96,6 +111,7 @@ Then("問題と回答ボタンが表示される", async ({ page }) => {
   await expect(page.locator("#meaningHint")).toContainText("意味：");
   await expect(page.locator("#writingCanvas")).toHaveCount(0);
   await expect(page.locator("#speakWord")).toBeVisible();
+  await expect(page.locator("#wordCard img")).toHaveJSProperty("naturalWidth", 256);
 });
 
 When("まちがいを直しながら10問を終える", async ({ page }) => {
@@ -154,11 +170,19 @@ When("最初の誤答を解き直して正解する", async ({ page }) => {
 });
 
 Then("解き直しが完了扱いになる", async ({ page }) => {
-  await expect(page.locator("#reviewList .review-item").first()).toContainText("とき直しずみ");
+  // とき直しずみの項目は下にまとめられるので、状態のついた項目で確認する
+  await expect(page.locator("#reviewList .review-item.is-reviewed").first()).toContainText("とき直しずみ");
+  await expect(page.locator("#reviewList .review-item").last()).toHaveClass(/is-reviewed/);
+});
+
+Then("保護者向けのまとめが表示される", async ({ page }) => {
+  await expect(page.locator("#parentSummary")).toContainText("ごうかくしたコース：0 / 16");
+  await expect(page.locator("#parentSummary")).toContainText("まだとき直していないまちがい");
 });
 
 When("学習データを確認して初期化する", async ({ page }) => {
-  page.once("dialog", (dialog) => dialog.accept());
+  // 確認（confirm）のあと、保護者が「けす」と入力したときだけ消す
+  page.on("dialog", (dialog) => dialog.accept(dialog.type() === "prompt" ? "けす" : undefined));
   await page.locator("#resetData").click();
 });
 
