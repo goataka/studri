@@ -11,6 +11,8 @@ const MAX_HISTORY_ENTRIES = 50;
 
 const phonicsSounds = {
   "/s/": "ス",
+  "/l/": "ル",
+  "/r/": "ル",
   "/m/": "ム",
   "/f/": "フ",
   "/d/": "ドゥ",
@@ -60,6 +62,15 @@ const phonicsLetterSounds = {
   j: "ジュ", k: "ク", l: "ル", m: "ム", n: "ヌ", o: "オ", p: "プ", qu: "クゥ", r: "ル",
   s: "ス", t: "トゥ", u: "ア", v: "ヴ", w: "ウ", x: "クス", y: "ユ", z: "ズ",
 };
+// 文字の音を、記号つきの答えにする（みじかい母音は口の形で区別できる記号にする）
+const shortVowelSounds = { a: "/æ/", e: "/e/", i: "/ɪ/", o: "/ɒ/", u: "/ʌ/" };
+function letterSound(letter) {
+  if (shortVowelSounds[letter]) return shortVowelSounds[letter];
+  if (letter === "r") return "/r/";
+  if (letter === "l") return "/l/";
+  const kana = phonicsLetterSounds[letter];
+  return Object.keys(phonicsSounds).find((symbol) => phonicsSounds[symbol] === kana) || kana;
+}
 const phonicsSoundPattern = new RegExp(
   Object.keys(phonicsSounds)
     .sort((left, right) => right.length - left.length)
@@ -129,15 +140,15 @@ const questionBank = {
     { level: 0, prompt: "map のはじめの音はどれ？", word: "map", focus: [0, 0], answer: "/m/", choices: ["/m/", "/n/", "/b/", "/p/"], explanation: "map の m は「ム」の音だよ。くちびるをとじて出す音だよ。" },
     { level: 0, prompt: "fish のはじめの音はどれ？", word: "fish", focus: [0, 0], answer: "/f/", choices: ["/f/", "/v/", "/s/", "/h/"], explanation: "fish の f は「フ」の音だよ。上の歯を下のくちびるに軽くあてるよ。" },
     { level: 0, prompt: "dog のはじめの音はどれ？", word: "dog", focus: [0, 0], answer: "/d/", choices: ["/d/", "/b/", "/g/", "/t/"], explanation: "dog の d は「ドゥ」の音だよ。" },
-    { level: 1, prompt: "bag のはじめの音を表す文字は？", word: "bag", focus: [0, 0], answer: "b", choices: ["b", "d", "p", "g"], explanation: "bag のはじめの「ブ」の音は、文字 b で表すよ。" },
-    { level: 1, prompt: "kite のはじめの音を表す文字は？", word: "kite", focus: [0, 0], answer: "k", choices: ["k", "h", "t", "g"], explanation: "kite のはじめの「ク」の音は、文字 k で表すよ。" },
+    { level: 1, prompt: "bag のはじめの音はどれ？", word: "bag", focus: [0, 0], answer: "/b/", choices: ["/b/", "/d/", "/p/", "/g/"], explanation: "bag のはじめの「ブ」の音は、文字 b で表すよ。" },
+    { level: 1, prompt: "kite のはじめの音はどれ？", word: "kite", focus: [0, 0], answer: "/k/", choices: ["/k/", "/h/", "/t/", "/g/"], explanation: "kite のはじめの「ク」の音は、文字 k で表すよ。" },
     { level: 2, prompt: "van のはじめの音はどれ？", word: "van", focus: [0, 0], answer: "/v/", choices: ["/v/", "/f/", "/w/", "/b/"], explanation: "van の v は「ヴ」の音だよ。f の「フ」に声をつけた音だよ。" },
-    { level: 2, prompt: "zip のはじめの音を表す文字は？", word: "zip", focus: [0, 0], answer: "z", choices: ["z", "s", "j", "x"], explanation: "zip のはじめの「ズ」の音は、文字 z で表すよ。" },
-    { level: 3, prompt: "queen のはじめの音の組み合わせは？", word: "queen", focus: [0, 1], answer: "qu", choices: ["qu", "kw", "q", "ch"], explanation: "queen のはじめの「ク・ウ」の音は、qu の2文字で表すよ。" },
+    { level: 2, prompt: "zip のはじめの音はどれ？", word: "zip", focus: [0, 0], answer: "/z/", choices: ["/z/", "/s/", "/dʒ/", "/ks/"], explanation: "zip のはじめの「ズ」の音は、文字 z で表すよ。" },
+    { level: 3, prompt: "queen の qu の音はどれ？", word: "queen", focus: [0, 1], answer: "/kw/", choices: ["/kw/", "/k/", "/w/", "/tʃ/"], explanation: "queen のはじめの「ク・ウ」の音は、qu の2文字で表すよ。" },
     { level: 3, prompt: "box のさいごの音はどれ？", word: "box", focus: [2, 3], answer: "/ks/", choices: ["/ks/", "/s/", "/z/", "/k/"], explanation: "box の x は「クス」の音だよ。" },
-    { level: 0, prompt: "red のはじめの音を表す文字は？", word: "red", focus: [0, 0], answer: "r", choices: ["r", "h", "w", "d"], explanation: "red のはじめの「ル」の音は、文字 r で表すよ。" },
+    { level: 0, prompt: "red のはじめの音はどれ？", word: "red", focus: [0, 0], answer: "/r/", choices: ["/r/", "/h/", "/w/", "/d/"], explanation: "red のはじめの「ル」の音は、文字 r で表すよ。" },
     { level: 1, prompt: "top のはじめの音はどれ？", word: "top", focus: [0, 0], answer: "/t/", choices: ["/t/", "/d/", "/p/", "/k/"], explanation: "top の t は「トゥ」の音だよ。" },
-    { level: 2, prompt: "jam のはじめの音を表す文字は？", word: "jam", focus: [0, 0], answer: "j", choices: ["j", "g", "y", "c"], explanation: "jam のはじめの「ジュ」の音は、文字 j で表すよ。" },
+    { level: 2, prompt: "jam のはじめの音はどれ？", word: "jam", focus: [0, 0], answer: "/dʒ/", choices: ["/dʒ/", "/g/", "/j/", "/k/"], explanation: "jam のはじめの「ジュ」の音は、文字 j で表すよ。" },
     { level: 3, prompt: "yes のはじめの音はどれ？", word: "yes", focus: [0, 0], answer: "/j/", choices: ["/j/", "/dʒ/", "/i/", "/w/"], explanation: "yes の y は「ユ」の音だよ。" },
   ],
   "short-vowels": [
@@ -146,10 +157,10 @@ const questionBank = {
     { level: 0, prompt: "pig の母音 i の音はどれ？", word: "pig", focus: [1, 1], answer: "/ɪ/", choices: ["/ɪ/", "/aɪ/", "/e/", "/uː/"], explanation: "pig の i は短い イ の音だよ。" },
     { level: 1, prompt: "hot の母音 o の音はどれ？", word: "hot", focus: [1, 1], answer: "/ɒ/", choices: ["/ɒ/", "/oʊ/", "/ʌ/", "/ɔɪ/"], explanation: "hot の o は短い オ の音だよ。" },
     { level: 1, prompt: "sun の母音 u の音はどれ？", word: "sun", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/uː/", "/ʊ/", "/ɒ/"], explanation: "sun の u は、口を小さくして短く言う ア（弱い）の音だよ。" },
-    { level: 1, prompt: "map のまんなかの音に合う文字は？", word: "map", focus: [1, 1], answer: "a", choices: ["a", "e", "i", "o"], explanation: "map は m-a-p。まんなかの a が、口を大きくあけて言う ア の音を表すよ。" },
-    { level: 2, prompt: "hen のまんなかの音に合う文字は？", word: "hen", focus: [1, 1], answer: "e", choices: ["e", "a", "o", "i"], explanation: "hen は h-e-n。e が短い エ の音を表すよ。" },
+    { level: 1, prompt: "map のまんなかの音はどれ？", word: "map", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɪ/", "/ɒ/"], explanation: "map は m-a-p。まんなかの a が、口を大きくあけて言う ア の音を表すよ。" },
+    { level: 2, prompt: "hen のまんなかの音はどれ？", word: "hen", focus: [1, 1], answer: "/e/", choices: ["/e/", "/æ/", "/ɒ/", "/ɪ/"], explanation: "hen は h-e-n。e が短い エ の音を表すよ。" },
     { level: 2, prompt: "cup のまんなかの音はどれ？", word: "cup", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/ɪ/", "/e/", "/iː/"], explanation: "cup の u は、口を小さくして短く言う ア（弱い）の音だよ。" },
-    { level: 3, prompt: "fox のまんなかの音に合う文字は？", word: "fox", focus: [1, 1], answer: "o", choices: ["o", "a", "i", "e"], explanation: "fox は f-o-x。o が短い オ の音を表すよ。" },
+    { level: 3, prompt: "fox のまんなかの音はどれ？", word: "fox", focus: [1, 1], answer: "/ɒ/", choices: ["/ɒ/", "/æ/", "/ɪ/", "/e/"], explanation: "fox は f-o-x。o が短い オ の音を表すよ。" },
     { level: 3, prompt: "web のまんなかの音はどれ？", word: "web", focus: [1, 1], answer: "/e/", choices: ["/e/", "/æ/", "/ɒ/", "/ʊ/"], explanation: "web の e は短い エ の音だよ。" },
     { level: 0, prompt: "fin の母音 i の音はどれ？", word: "fin", focus: [1, 1], answer: "/ɪ/", choices: ["/ɪ/", "/iː/", "/e/", "/ʌ/"], explanation: "fin の i は短い イ の音だよ。" },
     { level: 2, prompt: "bag の母音 a の音はどれ？", word: "bag", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɑː/", "/ɒ/"], explanation: "bag の a は、口を大きくあけて言う ア の音だよ。" },
@@ -264,17 +275,18 @@ function buildLetterQuestions(course) {
       .filter((other) => other !== letter && phonicsLetterSounds[other] !== kana)
       .sort((left, right) => Number(course.letters.includes(right)) - Number(course.letters.includes(left)));
     const distractors = pickDistinct(candidates, 3, (other) => phonicsLetterSounds[other]);
-    // u の音は弱い「ア」。ボタンは「ア」のまま、結果では「ア（弱い）」と出すため記号で持つ
-    const soundAnswer = letter === "u" ? "/ʌ/" : kana;
+    // 同じカタカナの文字（a と u など）は candidates から外してあるので、4つの音はかならず別になる
+    const soundAnswer = letterSound(letter);
+    const soundOptions = [letter, ...distractors].map(letterSound);
     questions.push({
       level: 0,
-      prompt: `${example.word} のはじめの音を表す文字は？`,
+      prompt: `${example.word} のはじめの音はどれ？`,
       word: example.word,
       focus: [0, 0],
-      answer: letter,
-      choices: [letter, ...distractors],
+      answer: soundAnswer,
+      choices: soundOptions,
       explanation: `${example.word} のはじめの「${kanaOfLetter(letter)}」の音は、文字 ${letter} で表すよ。`,
-      hint: `${example.word} のはじめの音は「${example.split.split("・")[0].replace("(ッ)", "")}」だよ。その音を表す文字をさがそう。`,
+      hint: `${example.word} のはじめの文字は ${letter} だよ。🔈できいて、はじめの音だけをまねして言ってみよう。`,
     });
     questions.push({
       level: 1,
@@ -282,7 +294,7 @@ function buildLetterQuestions(course) {
       word: example.word,
       card: example.word,
       answer: soundAnswer,
-      choices: [soundAnswer, ...distractors.map((other) => phonicsLetterSounds[other])],
+      choices: soundOptions,
       explanation: `文字 ${letter} は「${kanaOfLetter(letter)}」の音だよ。れい：${example.word}（${example.kana}）。`,
       hint: `🔈で ${example.word} をきいて、はじめの音だけをまねして言ってみよう。`,
     });
@@ -297,15 +309,18 @@ for (const course of alphabetLetterCourses) {
   ];
   if (course.id === "alphabet-4") {
     Object.entries(extraVowelWords).forEach(([letter, word]) => {
+      const others = course.letters
+        .filter((other) => other !== letter && !(letter === "a" && other === "u") && !(letter === "u" && other === "a"))
+        .slice(0, 3);
       questionBank[course.id].push({
         level: 2,
-        prompt: `${word} のはじめの音を表す文字は？`,
+        prompt: `${word} のはじめの音はどれ？`,
         word,
         focus: [0, 0],
-        answer: letter,
-        choices: [letter, ...course.letters.filter((other) => other !== letter).slice(0, 3)],
+        answer: letterSound(letter),
+        choices: [letter, ...others].map(letterSound),
         explanation: `${word} のはじめの「${kanaOfLetter(letter)}」の音は、文字 ${letter} で表すよ。`,
-        hint: `${word} のはじめの音は「${kanaOfLetter(letter)}」だよ。その音を表す文字をさがそう。`,
+        hint: `${word} のはじめの文字は ${letter} だよ。口の形を思い出して、音を言ってみよう。`,
       });
     });
   }
@@ -400,10 +415,8 @@ function spellingOf(question) {
   if (letter) return letter[1];
   const named = question.prompt.match(/の ?(?:母音 )?([a-z_]+) (?:が|の音|は)/);
   if (named) return named[1];
-  if (/のはじめの音を表す文字は/.test(question.prompt)) return question.answer;
   if (/のはじめの音はどれ/.test(question.prompt)) return question.word[0];
   if (/のさいごの音はどれ/.test(question.prompt)) return question.word.at(-1);
-  if (/まんなかの音に合う文字は/.test(question.prompt)) return question.answer;
   if (/まんなかの音はどれ/.test(question.prompt)) return question.word[1];
   return null;
 }
