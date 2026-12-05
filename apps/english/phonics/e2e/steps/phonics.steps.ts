@@ -134,7 +134,7 @@ When("まちがいを直しながら10問を終える", async ({ page }) => {
 
 Then("全10問の結果と挑戦記録が保存される", async ({ page }) => {
   await expect(page.locator("#result")).toBeVisible();
-  await expect(page.locator("#score")).toContainText("はじめから正解");
+  await expect(page.locator("#score")).toContainText("はじめからせいかい");
   await expect(page.locator("#score")).toContainText("/ 10 問");
   await expect(page.locator("#answerSummary article")).toHaveCount(10);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("studri-phonics-v1") || "{}"));
@@ -194,7 +194,7 @@ Then("学習記録が削除される", async ({ page }) => {
   await expect(page.locator("#reviewPanel")).toBeHidden();
   const saved = await page.evaluate(() => localStorage.getItem("studri-phonics-v1"));
   expect(saved).toBeNull();
-  await expect(page.locator(`#courses [data-course="${COURSE}"]`)).toContainText("ちょうせん 0回");
+  await expect(page.locator(`#courses [data-course="${COURSE}"]`)).toContainText("まちがえずにごうかく 0 / 3");
 });
 
 When("挑戦を確認して中断する", async ({ page }) => {

@@ -538,7 +538,7 @@ function renderCourses() {
     openSections.add(sectionOf(next));
     sectionsInitialized = true;
   }
-  list.append(createNextCourseCard(next), createCourseMarker("begin"));
+  list.append(createNextCourseCard(next));
   const groups = new Map();
   courses.forEach((course) => {
     const section = sectionOf(course);
@@ -546,7 +546,6 @@ function renderCourses() {
     groups.get(section).push(course);
   });
   groups.forEach((items, section) => list.append(createSectionGroup(section, items)));
-  list.append(createCourseMarker("goal"));
 }
 
 function createSectionGroup(section, items) {
@@ -608,7 +607,7 @@ function createCourseCard(course) {
   const startButton = document.createElement("button");
   startButton.type = "button";
   startButton.className = "course-start";
-  startButton.append(createCourseCopy(course, stats), createCourseProgress(stats));
+  startButton.append(createCourseCopy(course), createCourseProgress(stats));
   startButton.addEventListener("click", () => beginCourse(course.id));
 
   const side = document.createElement("div");
@@ -636,7 +635,7 @@ function createIcon(className, symbol) {
   return icon;
 }
 
-function createCourseCopy(course, stats) {
+function createCourseCopy(course) {
   const copy = document.createElement("span");
   copy.className = "course-copy";
   const name = document.createElement("strong");
@@ -646,10 +645,7 @@ function createCourseCopy(course, stats) {
   const level = document.createElement("small");
   level.className = "course-level";
   level.textContent = createLevelText(course.id);
-  const record = document.createElement("small");
-  record.className = "course-meta";
-  record.textContent = `ちょうせん ${stats.attempts}回・ベスト ${stats.best ? `${stats.best}秒` : "--"}`;
-  copy.append(name, summary, level, record);
+  copy.append(name, summary, level);
   return copy;
 }
 
@@ -659,33 +655,14 @@ function createLevelText(courseId) {
   return `むずかしさ ${"★".repeat(difficulty.stars)}${"☆".repeat(3 - difficulty.stars)}・${difficulty.grade}`;
 }
 
+// コースの記録は「ごうかく n/3」だけにする（3回ごうかくでチャレンジがひらく）
 function createCourseProgress(stats) {
-  const details = document.createElement("span");
-  details.className = "course-details";
   const progress = document.createElement("span");
   progress.className = "course-progress";
-  const group = document.createElement("span");
-  group.className = "course-group";
-  const label = document.createElement("span");
-  label.className = "course-group-label";
-  label.append(createIcon("course-group-icon", "🌱"), document.createTextNode(" ごうかく"));
-  const steps = document.createElement("span");
-  steps.className = "course-steps";
-  steps.setAttribute("aria-hidden", "true");
-  const medals = ["🥇", "🥈", "🥉"];
-  const start = document.createElement("span");
-  start.className = "course-step start-dot";
-  steps.append(start);
-  medals.forEach((medal, index) => {
-    const step = document.createElement("span");
-    step.className = `course-step${index === medals.length - 1 ? " final" : ""}${index < stats.streak ? " complete" : ""}`;
-    step.textContent = medal;
-    steps.append(step);
-  });
-  group.append(label, steps);
-  progress.append(group);
-  details.append(progress);
-  return details;
+  progress.textContent = stats.streak >= PASS_STREAK
+    ? "✅ ごうかく！"
+    : `まちがえずにごうかく ${stats.streak} / ${PASS_STREAK}`;
+  return progress;
 }
 
 function createChallengeGroup(course, unlocked) {
@@ -739,23 +716,6 @@ function createCourseTools(course) {
   ruleButton.addEventListener("click", () => showIntro(course.id));
   group.append(ruleButton, logButton);
   return group;
-}
-
-function createCourseMarker(type) {
-  const isStart = type === "begin";
-  const marker = document.createElement("div");
-  marker.className = isStart ? "course-begin" : "course-goal";
-  const copy = document.createElement("span");
-  copy.className = "course-copy";
-  const label = document.createElement("strong");
-  label.append(createIcon("course-icon", isStart ? "🧭" : "🚩"), document.createTextNode(isStart ? " スタート" : " ゴール"));
-  const message = document.createElement("small");
-  message.textContent = isStart
-    ? `${PASS_STREAK}回ごうかくすると、チャレンジがひらくよ♪`
-    : "おめでとう！つぎのコースもすすもう♪";
-  copy.append(label, message);
-  marker.append(copy);
-  return marker;
 }
 
 function showCourseLog(course) {
@@ -928,7 +888,7 @@ function renderProblem() {
     ? "とき直し" : `${quiz.index + 1} / ${QUIZ_LENGTH}`;
   getElement("progress").style.width = quiz.mode === "review"
     ? "100%" : `${quiz.index / QUIZ_LENGTH * 100}%`;
-  getElement("questionCategory").textContent = `ステップ ${Math.min(4, Math.floor(quiz.index / 3) + 1)} · ${courses.find((course) => course.id === selectedCourse).title}`;
+  getElement("questionCategory").textContent = courses.find((course) => course.id === selectedCourse).title.replace(/（.*）$/, "");
   const problem = getElement("problem");
   problem.replaceChildren();
   appendPhonicsText(problem, question.prompt);
@@ -1005,12 +965,14 @@ function renderChoices(question) {
 function updateModeStatus() {
   if (!quiz) return;
   if (quiz.mode === "time") {
+    getElement("modeStatus").classList.remove("hidden");
     const seconds = Math.floor((Date.now() - quiz.started) / 1000);
     getElement("modeStatus").textContent = `⏱ ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
     return;
   }
   getElement("modeStatus").textContent = quiz.mode === "chain"
     ? `🔥 ${quiz.bestChain}問れんぞく` : "";
+  getElement("modeStatus").classList.toggle("hidden", quiz.mode === "basic" || quiz.mode === "review");
 }
 
 function judgeAnswer(answer) {
@@ -1097,13 +1059,33 @@ function renderFeedback(state, question) {
     explanation.className = "feedback-explanation";
     appendPhonicsText(explanation, question.explanation);
     content.append(createWordInfo(question.word), explanation);
-    const examples = createSoundExamples(question);
-    if (examples) content.append(examples);
+    const more = createFeedbackMore(question);
+    if (more) content.append(more);
     primary = createFeedbackButton("つぎへ", advanceQuiz);
     actions.append(primary);
   }
   if (!dialog.open) dialog.showModal();
   primary.focus();
+}
+
+// 正解画面のくわしい情報（カタカナの書き方・おなじつづりのことば）は「もっと見る」にたたむ
+function createFeedbackMore(question) {
+  const items = [];
+  const info = wordInfo[question.word];
+  if (info) {
+    const kana = document.createElement("p");
+    kana.textContent = `カタカナでは：${info.kana}`;
+    items.push(kana);
+  }
+  const examples = createSoundExamples(question);
+  if (examples) items.push(examples);
+  if (!items.length) return null;
+  const details = document.createElement("details");
+  details.className = "feedback-more";
+  const summary = document.createElement("summary");
+  summary.textContent = "もっと見る";
+  details.append(summary, ...items);
+  return details;
 }
 
 function createSoundExamples(question) {
@@ -1125,7 +1107,7 @@ function createWordInfo(word) {
     if (trickyWordMeanings[word]) box.textContent = `意味：${trickyWordMeanings[word]}`;
     return box;
   }
-  box.append(`音のくぎり：${info.split}`, document.createElement("br"), `カタカナでは：${info.kana}`);
+  box.textContent = `音のくぎり：${info.split}`;
   return box;
 }
 
@@ -1221,15 +1203,15 @@ function renderResult(stats, elapsedSeconds) {
   score.replaceChildren();
   const main = document.createElement("span");
   main.className = "score-main";
-  main.textContent = `はじめから正解 ${counts.first} / ${QUIZ_LENGTH} 問`;
+  main.textContent = `はじめからせいかい ${counts.first} / ${QUIZ_LENGTH} 問`;
   const detail = document.createElement("span");
   detail.className = "score-detail";
-  detail.textContent = `直して正解 ${counts.fixed}問・答えを見た ${counts.revealed}問`;
+  detail.textContent = `直してせいかい ${counts.fixed}問・答えを見た ${counts.revealed}問`;
   score.append(main, detail);
   getElement("resultMessage").textContent = quiz.mode === "basic"
     ? isPerfect
       ? `まちがえずにごうかく！（${stats.streak}/${PASS_STREAK}回）その調子ですすもう！`
-      : `ぜんぶ はじめから正解すると ごうかくだよ（いま ${stats.streak}/${PASS_STREAK}回）。まちがいノートでふくしゅうしてみよう。`
+      : `ぜんぶ はじめからせいかいすると ごうかくだよ（いま ${stats.streak}/${PASS_STREAK}回）。まちがいノートでふくしゅうしてみよう。`
     : quiz.mode === "time"
       ? `${elapsedSeconds}秒。ベストきろく：${stats.timeBest ?? "--"}秒`
       : `今回いちばん多くつづいたせいかい：${quiz.bestChain}問。ベストきろく：${stats.chainBest}問`;
@@ -1239,8 +1221,10 @@ function renderResult(stats, elapsedSeconds) {
   const unlocked = stats.streak >= PASS_STREAK;
   getElement("timeAttack").disabled = !unlocked;
   getElement("chainAttack").disabled = !unlocked;
-  // ロック中のチャレンジは1行の予告にたたむ（解放後に大きく出す）
-  document.querySelectorAll(".challenge").forEach((card) => card.classList.toggle("is-locked", !unlocked));
+  // まだひらいていないチャレンジは、ボタンを出さずに1行の案内だけにする
+  getElement("challengeGrid").classList.toggle("hidden", !unlocked);
+  getElement("challengeLock").classList.toggle("hidden", unlocked);
+  getElement("challengeLock").textContent = `🔒 チャレンジ：まちがえずにごうかく あと${PASS_STREAK - stats.streak}回でひらく`;
   renderCourses();
 }
 
@@ -1248,7 +1232,7 @@ function renderResult(stats, elapsedSeconds) {
 function renderAnswerSummary() {
   const summary = getElement("answerSummary");
   summary.replaceChildren();
-  const labels = { first: "✅ はじめから正解", fixed: "🔁 直して正解", revealed: "👀 答えを見た" };
+  const labels = { first: "✅ はじめからせいかい", fixed: "🔁 直してせいかい", revealed: "👀 答えを見た" };
   const items = quiz.questions.map((question, index) => {
     const outcome = quiz.outcomes[index] || "revealed";
     const item = document.createElement("article");
@@ -1280,7 +1264,7 @@ function renderAnswerSummary() {
     details.className = "summary-first";
     details.open = !missed.length;
     const toggle = document.createElement("summary");
-    toggle.textContent = `はじめから正解した問題（${firstTry.length}問）`;
+    toggle.textContent = `はじめからせいかいした問題（${firstTry.length}問）`;
     details.append(toggle);
     firstTry.forEach(({ item }) => details.append(item));
     summary.append(details);
