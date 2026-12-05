@@ -988,6 +988,9 @@ main {
 /* フォニックス固有の表示（算数と共通の土台に追加） */
 .course-section { grid-column: 1 / -1; margin: 6px 0 -4px; color: #5f7a63; font-size: 0.85rem; font-weight: 750; }
 
+/* ことばの絵（問題の上に、ことばの文字の前に出す） */
+.word-picture { display: block; width: 96px; height: 96px; margin: 0 auto 6px; }
+
 .word-card {
   display: inline-block;
   min-width: 150px;

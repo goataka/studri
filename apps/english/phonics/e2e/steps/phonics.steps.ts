@@ -82,6 +82,7 @@ Then("問題と回答ボタンが表示される", async ({ page }) => {
   await expect(page.locator("#meaningHint")).toContainText("意味：");
   await expect(page.locator("#writingCanvas")).toHaveCount(0);
   await expect(page.locator("#speakWord")).toBeVisible();
+  await expect(page.locator("#wordCard img")).toHaveJSProperty("naturalWidth", 256);
 });
 
 When("まちがいを直しながら10問を終える", async ({ page }) => {

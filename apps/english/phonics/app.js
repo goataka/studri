@@ -448,14 +448,18 @@ for (const pool of Object.values(questionBank)) {
   }
 }
 
-// 問題のことばに合う絵（えもじ）。子どもが音と意味を結びつけやすくするため
-const wordPictures = {
-  sun: "☀️", map: "🗺️", fish: "🐟", dog: "🐶", cat: "🐱", bag: "👜", bed: "🛏️",
-  pig: "🐷", hen: "🐔", fox: "🦊", web: "🕸️", kite: "🪁", van: "🚐", zip: "🤐",
-  box: "📦", queen: "👑", red: "🔴", top: "🔝", jam: "🍓", cup: "☕", ring: "💍",
-  duck: "🦆", ship: "🚢", bike: "🚲", home: "🏠", cake: "🍰", rain: "🌧️", boat: "⛵",
-  moon: "🌙", book: "📖", seed: "🌱", coin: "🪙", cloud: "☁️", train: "🚆",
-};
+// 問題のことばの絵（images/ のPNG）。ここにないことばは、絵を出さずにことばだけを出す
+const illustratedWords = new Set([
+  "apple", "bag", "bed", "bike", "boat", "book",
+  "box", "bus", "cake", "cat", "cloud", "coin",
+  "cup", "dog", "duck", "egg", "fish", "fox",
+  "gorilla", "hat", "hen", "home", "ink", "jam",
+  "juice", "king", "kite", "lemon", "map", "milk",
+  "moon", "nut", "orange", "pen", "pig", "queen",
+  "rain", "red", "ring", "robot", "seed", "ship",
+  "sun", "tomato", "top", "train", "umbrella", "van",
+  "violin", "watch", "web", "yo-yo", "zip", "zoo",
+]);
 
 const defaultData = () => ({ stats: {}, wrong: [], history: [] });
 const getElement = (id) => document.getElementById(id);
@@ -942,9 +946,18 @@ function renderProblem() {
   problem.replaceChildren();
   appendPhonicsText(problem, question.prompt);
   const wordCard = getElement("wordCard");
-  const picture = wordPictures[question.word];
-  const displayText = question.display || question.word;
-  wordCard.textContent = picture ? `${picture} ${displayText}` : displayText;
+  wordCard.replaceChildren();
+  if (illustratedWords.has(question.word)) {
+    // 絵は飾りなので、読み上げ用の説明（alt）は空にして、ことばの文字で伝える
+    const picture = document.createElement("img");
+    picture.className = "word-picture";
+    picture.src = `images/${question.word}.png`;
+    picture.alt = "";
+    picture.width = 96;
+    picture.height = 96;
+    wordCard.append(picture);
+  }
+  wordCard.append(document.createTextNode(question.display || question.word));
   wordCard.dataset.word = question.word;
   const meaningHint = getElement("meaningHint");
   const info = wordInfo[question.word];
