@@ -38,7 +38,7 @@ const phonicsSounds = {
   "/ɪ/": "イ",
   "/i/": "イ",
   "/ɒ/": "オ",
-  "/ʌ/": "ア",
+  "/ʌ/": "ア（弱い）",
   "/ɑː/": "アー",
   "/ɔː/": "オー",
   "/ʊ/": "ウ",
@@ -108,6 +108,27 @@ const letterExampleWords = {
   y: { word: "yo-yo", split: "ユ・オー・ユ・オー", joined: "ヨーヨー", meaning: "おもちゃ" },
   z: { word: "zoo", split: "ズー", joined: "ズー", meaning: "動物園" },
 };
+
+// コースの難しさ（★1〜3）と、学年のめやす。おとなが確認しやすいよう、コースごとに決めて書く
+const courseDifficulty = {
+  "alphabet-4": { stars: 1, grade: "小学1年ごろ" },
+  "alphabet-1": { stars: 1, grade: "小学1年ごろ" },
+  "alphabet-2": { stars: 1, grade: "小学1年ごろ" },
+  "alphabet-3": { stars: 1, grade: "小学1年ごろ" },
+  "short-vowels": { stars: 1, grade: "小学1年ごろ" },
+  "consonant-teams": { stars: 2, grade: "小学2年ごろ" },
+  "silent-e": { stars: 2, grade: "小学2年ごろ" },
+  "vowel-teams": { stars: 2, grade: "小学2年ごろ" },
+  "consonant-blends": { stars: 2, grade: "小学2年ごろ" },
+  "silent-e-2": { stars: 2, grade: "小学2年ごろ" },
+  "consonant-exceptions": { stars: 3, grade: "小学3年ごろ" },
+  "vowel-teams-2": { stars: 3, grade: "小学3年ごろ" },
+  "r-vowels": { stars: 3, grade: "小学3年ごろ" },
+  "tricky-1": { stars: 1, grade: "小学1年ごろ" },
+  "tricky-2": { stars: 2, grade: "小学2年ごろ" },
+  "tricky-3": { stars: 3, grade: "小学3年ごろ" },
+};
+
 const courses = [
   ...alphabetLetterCourses,
   { id: "short-vowels", title: "みじかい母音", icon: "🍎", summary: "みじかい母音の音と、3文字のことば（cat・dog など）" },
@@ -485,7 +506,7 @@ function appendPhonicsText(element, text) {
   if (lastIndex < text.length) element.append(text.slice(lastIndex));
 }
 
-// 結果の画面では、カタカナと発音記号を並べて表示する
+// 結果の画面では、子ども向けにカタカナだけを表示する（発音記号は子ども画面に出さない）
 function appendAnswerText(element, value) {
   if (phonicsLetterSounds[value]) {
     appendLetterChoice(element, value);
@@ -495,10 +516,7 @@ function appendAnswerText(element, value) {
     const kana = document.createElement("span");
     kana.className = "phonics-kana";
     kana.textContent = phonicsResultSounds[value] || phonicsSounds[value];
-    const symbol = document.createElement("small");
-    symbol.className = "phonics-letter";
-    symbol.textContent = `（${value}）`;
-    pronunciation.append(kana, symbol);
+    pronunciation.append(kana);
     element.append(pronunciation);
   } else {
     appendPhonicsText(element, value);
@@ -679,11 +697,20 @@ function createCourseCopy(course, stats) {
   name.append(createIcon("course-icon", course.icon), document.createTextNode(` ${course.title}`));
   const summary = document.createElement("small");
   summary.textContent = course.summary;
+  const level = document.createElement("small");
+  level.className = "course-level";
+  level.textContent = createLevelText(course.id);
   const record = document.createElement("small");
   record.className = "course-meta";
   record.textContent = `ちょうせん ${stats.attempts}回・ベスト ${stats.best ? `${stats.best}秒` : "--"}`;
-  copy.append(name, summary, record);
+  copy.append(name, summary, level, record);
   return copy;
+}
+
+function createLevelText(courseId) {
+  const difficulty = courseDifficulty[courseId];
+  if (!difficulty) return "";
+  return `むずかしさ ${"★".repeat(difficulty.stars)}${"☆".repeat(3 - difficulty.stars)}・${difficulty.grade}`;
 }
 
 function createCourseProgress(stats) {
@@ -886,13 +913,17 @@ function showScreen(screen) {
   ["home", "quiz", "result"].forEach((id) => getElement(id).classList.toggle("hidden", id !== screen));
 }
 
+// 同じことばの繰り返しを避けるため、まだ出ていないことばを優先する。
+// 出せることばがなくなったら、出ていない問題文、そのほかの順に選ぶ。
 function selectQuestion(index) {
   const pool = questionBank[selectedCourse];
   const level = Math.min(3, Math.floor(index / 3));
   const available = pool.filter((question) => question.level <= level);
-  const prior = new Set(quiz.questions.map((question) => question.prompt));
-  const fresh = available.filter((question) => !prior.has(question.prompt));
-  const choices = fresh.length ? fresh : available;
+  const priorPrompts = new Set(quiz.questions.map((question) => question.prompt));
+  const priorWords = new Set(quiz.questions.map((question) => question.word));
+  const freshWords = available.filter((question) => !priorWords.has(question.word));
+  const freshPrompts = available.filter((question) => !priorPrompts.has(question.prompt));
+  const choices = freshWords.length ? freshWords : freshPrompts.length ? freshPrompts : available;
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
