@@ -136,24 +136,24 @@ const questionBank = {
     { level: 3, prompt: "yes のはじめの音はどれ？", word: "yes", focus: [0, 0], answer: "/j/", choices: ["/j/", "/dʒ/", "/i/", "/w/"], explanation: "yes の y は ユ の音だよ。" },
   ],
   "short-vowels": [
-    { level: 0, prompt: "cat の母音 a の音はどれ？", word: "cat", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɪ/", "/ʊ/"], explanation: "cat の a は短い ア の音だよ。" },
+    { level: 0, prompt: "cat の母音 a の音はどれ？", word: "cat", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɪ/", "/ʊ/"], explanation: "cat の a は、口を大きくあけて言う ア の音だよ。" },
     { level: 0, prompt: "bed の母音 e の音はどれ？", word: "bed", focus: [1, 1], answer: "/e/", choices: ["/e/", "/æ/", "/iː/", "/ɒ/"], explanation: "bed の e は短い エ の音だよ。" },
     { level: 0, prompt: "pig の母音 i の音はどれ？", word: "pig", focus: [1, 1], answer: "/ɪ/", choices: ["/ɪ/", "/aɪ/", "/e/", "/uː/"], explanation: "pig の i は短い イ の音だよ。" },
     { level: 1, prompt: "hot の母音 o の音はどれ？", word: "hot", focus: [1, 1], answer: "/ɒ/", choices: ["/ɒ/", "/oʊ/", "/ʌ/", "/ɔɪ/"], explanation: "hot の o は短い オ の音だよ。" },
-    { level: 1, prompt: "sun の母音 u の音はどれ？", word: "sun", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/uː/", "/ʊ/", "/ɒ/"], explanation: "sun の u は短い ア の音だよ。" },
-    { level: 1, prompt: "map のまんなかの音に合う文字は？", word: "map", focus: [1, 1], answer: "a", choices: ["a", "e", "i", "o"], explanation: "map は m-a-p。まんなかの a が短い ア の音を表すよ。" },
+    { level: 1, prompt: "sun の母音 u の音はどれ？", word: "sun", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/uː/", "/ʊ/", "/ɒ/"], explanation: "sun の u は、口を小さくして短く言う ア（弱い）の音だよ。" },
+    { level: 1, prompt: "map のまんなかの音に合う文字は？", word: "map", focus: [1, 1], answer: "a", choices: ["a", "e", "i", "o"], explanation: "map は m-a-p。まんなかの a が、口を大きくあけて言う ア の音を表すよ。" },
     { level: 2, prompt: "hen のまんなかの音に合う文字は？", word: "hen", focus: [1, 1], answer: "e", choices: ["e", "a", "o", "i"], explanation: "hen は h-e-n。e が短い エ の音を表すよ。" },
-    { level: 2, prompt: "cup のまんなかの音はどれ？", word: "cup", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/ɪ/", "/e/", "/iː/"], explanation: "cup の u は短い ア の音だよ。" },
+    { level: 2, prompt: "cup のまんなかの音はどれ？", word: "cup", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/ɪ/", "/e/", "/iː/"], explanation: "cup の u は、口を小さくして短く言う ア（弱い）の音だよ。" },
     { level: 3, prompt: "fox のまんなかの音に合う文字は？", word: "fox", focus: [1, 1], answer: "o", choices: ["o", "a", "i", "e"], explanation: "fox は f-o-x。o が短い オ の音を表すよ。" },
     { level: 3, prompt: "web のまんなかの音はどれ？", word: "web", focus: [1, 1], answer: "/e/", choices: ["/e/", "/æ/", "/ɒ/", "/ʊ/"], explanation: "web の e は短い エ の音だよ。" },
     { level: 0, prompt: "fin の母音 i の音はどれ？", word: "fin", focus: [1, 1], answer: "/ɪ/", choices: ["/ɪ/", "/iː/", "/e/", "/ʌ/"], explanation: "fin の i は短い イ の音だよ。" },
-    { level: 2, prompt: "bag の母音 a の音はどれ？", word: "bag", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɑː/", "/ɒ/"], explanation: "bag の a は短い ア の音だよ。" },
+    { level: 2, prompt: "bag の母音 a の音はどれ？", word: "bag", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɑː/", "/ɒ/"], explanation: "bag の a は、口を大きくあけて言う ア の音だよ。" },
   ],
   "consonant-teams": [
     { level: 0, prompt: "ship の sh が表すはじめの音は？", word: "ship", focus: [0, 0], answer: "/ʃ/", choices: ["/ʃ/", "/s/", "/tʃ/", "/h/"], explanation: "sh は2文字で シュ の音を表すよ。" },
     { level: 0, prompt: "chin の ch が表すはじめの音は？", word: "chin", focus: [0, 0], answer: "/tʃ/", choices: ["/tʃ/", "/ʃ/", "/k/", "/dʒ/"], explanation: "ch は2文字で チ の音を表すよ。" },
     { level: 0, prompt: "thin の th が表すはじめの音は？", word: "thin", focus: [0, 0], answer: "/θ/", choices: ["/θ/", "/ð/", "/f/", "/t/"], explanation: "thin の th は ス（息の音） の音。したさきを歯のあいだに軽く出すよ。" },
-    { level: 1, prompt: "this の th が表すはじめの音は？", word: "this", focus: [0, 0], answer: "/ð/", choices: ["/ð/", "/θ/", "/d/", "/z/"], explanation: "this の th は声を出す ズ（声の音） の音だよ。" },
+    { level: 1, prompt: "this の th が表すはじめの音は？", word: "this", focus: [0, 0], answer: "/ð/", choices: ["/ð/", "/θ/", "/d/", "/v/"], explanation: "this の th は声を出す ズ（声の音） の音だよ。" },
     { level: 1, prompt: "phone の ph が表すはじめの音は？", word: "phone", focus: [0, 0], answer: "/f/", choices: ["/f/", "/p/", "/h/", "/v/"], explanation: "ph は フ の音を表すつづりだよ。" },
     { level: 1, prompt: "white の wh が表すはじめの音は？", word: "white", focus: [0, 0], answer: "/w/", choices: ["/w/", "/h/", "/f/", "/v/"], explanation: "white の wh は ウ の音だよ。カタカナでは「ホワイト」と書くけれど、英語では ウ に近い音だよ。" },
     { level: 2, prompt: "ring の ng が表すさいごの音は？", word: "ring", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/k/"], explanation: "ng はおわりで ング の音を表すことがあるよ。" },
@@ -316,32 +316,27 @@ function buildHint(question) {
 }
 
 
-function soundChoicesExcept(sounds, answer) {
-  return pickDistinct(sounds.filter((sound) => sound !== answer), 3, (sound) => sound);
-}
-
 function buildPatternQuestions(lesson) {
-  const sounds = lesson.rows.map((row) => row.sound);
   return lesson.rows.map((row, index) => ({
     level: Math.min(3, Math.floor((index * 4) / lesson.rows.length)),
     prompt: `${row.word} の ${row.pattern} の音はどれ？`,
     word: row.word,
     focus: row.focus,
     answer: row.sound,
-    choices: [row.sound, ...soundChoicesExcept(sounds, row.sound)],
+    choices: [row.sound, ...row.others],
     explanation: `${row.word} の ${row.pattern} は「${phonicsSounds[row.sound] || row.sound}」と読むよ。`,
   }));
 }
 
 function buildTrickyQuestions(lesson) {
-  const readings = lesson.words.map(([, reading]) => reading);
   return lesson.words.map(([word, reading], index) => ({
     level: Math.min(3, Math.floor((index * 4) / lesson.words.length)),
     prompt: `${word} のよみ方はどれ？`,
     word,
     card: word,
+    reading: true,
     answer: reading,
-    choices: [reading, ...soundChoicesExcept(readings, reading)],
+    choices: [reading, ...trickyWordMisreadings[word]],
     explanation: `${word} は「${reading}」と読むよ。ルールどおりには読めないことばだよ。`,
   }));
 }
@@ -887,11 +882,7 @@ function renderProblem() {
     appendAnswerText(previousAnswer, quiz.previousAnswer);
   }
   previousAnswer.classList.toggle("hidden", !quiz.previousAnswer);
-  // 文字をえらぶ問題と、音（カタカナ）をえらぶ問題で案内を変える
-  const letterChoices = question.choices.every((choice) => phonicsLetterSounds[choice]);
-  document.querySelector(".answer-instruction").textContent = letterChoices
-    ? "文字をえらぼう"
-    : "カタカナをヒントに答えをえらぼう";
+  document.querySelector(".answer-instruction").textContent = answerInstruction(question);
   renderChoices(question);
   updateModeStatus();
 }
@@ -905,6 +896,22 @@ function shuffled(items) {
   return copy;
 }
 
+// 選択肢のボタンに出す文字（記号はカタカナにする）
+function choiceLabel(choice) {
+  return phonicsSounds[choice] || choice;
+}
+
+// 選択肢の種類に合わせた案内
+function answerInstruction(question) {
+  if (question.reading) return "読み方をえらぼう";
+  if (question.choices.every((choice) => phonicsLetterSounds[choice])) return "文字をえらぼう";
+  if (question.choices.every((choice) => /^[a-z_]+$/.test(choice))) return "つづりをえらぼう";
+  if (question.choices.every((choice) => phonicsSounds[choice] || /^[ァ-ヶー（）ぁ-ん]+$/.test(choice))) {
+    return "音をえらぼう";
+  }
+  return "正しいものをえらぼう";
+}
+
 function renderChoices(question) {
   const answers = getElement("answers");
   answers.replaceChildren();
@@ -913,14 +920,8 @@ function renderChoices(question) {
     button.type = "button";
     button.className = "answer-choice";
     button.dataset.choice = choice;
-    if (phonicsLetterSounds[choice]) {
-      button.textContent = choice;
-      button.classList.add("letter-choice");
-    } else if (phonicsSounds[choice]) {
-      button.textContent = phonicsSounds[choice];
-    } else {
-      appendPhonicsText(button, choice);
-    }
+    button.textContent = choiceLabel(choice);
+    if (/^[a-z]+$/.test(choice)) button.classList.add("letter-choice");
     button.addEventListener("click", () => judgeAnswer(choice));
     answers.append(button);
   });
