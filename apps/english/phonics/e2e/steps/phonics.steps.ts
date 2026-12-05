@@ -55,6 +55,10 @@ Then("すべての問題に音のくぎりと意味があり、問題カード�
           const [start, end] = question.focus;
           if (!(start >= 0 && start <= end && end < size)) problems.push(where + "：focus が範囲外");
           if ((buildCard(question).match(/？/g) || []).length !== 1) problems.push(where + "：「？」が1つではない");
+          // カードの「？」はカタカナの音なので、答えもカタカナ（音）からえらぶ
+          if (question.choices.some((choice) => /^[a-z]+$/.test(choice))) problems.push(where + "：「？」の音を英字でえらばせている");
+          // 答えるところのつづりに、英単語の中で色がつく
+          if (!focusLetterRange(question)) problems.push(where + "：英単語の中に答えるつづりが見つからない");
         }
       }
     }
