@@ -718,9 +718,14 @@ function createCourseTools(course) {
   return group;
 }
 
+// まちがいノートを開いている間は、コース一覧と、その下の保護者向けのまとめ・説明をかくす
+function setHomeListVisible(visible) {
+  ["courses", "parentSummary", "about"].forEach((id) => getElement(id).classList.toggle("hidden", !visible));
+}
+
 function showCourseLog(course) {
   hidePanels();
-  getElement("courses").classList.add("hidden");
+  setHomeListVisible(false);
   const panel = getElement("reviewPanel");
   panel.classList.remove("hidden");
   getElement("reviewTitle").textContent = `まちがいノート：${course.title}`;
@@ -773,7 +778,7 @@ function createReviewItem(entry) {
 
 function hidePanels() {
   getElement("reviewPanel").classList.add("hidden");
-  getElement("courses").classList.remove("hidden");
+  setHomeListVisible(true);
 }
 
 // はじめてのコースでは、まず「おぼえよう」カードを出す
@@ -1262,7 +1267,6 @@ function renderAnswerSummary() {
   if (firstTry.length) {
     const details = document.createElement("details");
     details.className = "summary-first";
-    details.open = !missed.length;
     const toggle = document.createElement("summary");
     toggle.textContent = `はじめからせいかいした問題（${firstTry.length}問）`;
     details.append(toggle);
@@ -1373,10 +1377,7 @@ function registerEvents() {
   getElement("quit").addEventListener("click", () => {
     if (window.confirm("このちょうせんをやめてコースにもどりますか？")) returnToCourses();
   });
-  getElement("reviewBack").addEventListener("click", () => {
-    getElement("reviewPanel").classList.add("hidden");
-    getElement("courses").classList.remove("hidden");
-  });
+  getElement("reviewBack").addEventListener("click", hidePanels);
   getElement("resetData").addEventListener("click", resetLearningData);
   getElement("sound").addEventListener("click", toggleSound);
   getElement("speakWord").addEventListener("click", () => {
