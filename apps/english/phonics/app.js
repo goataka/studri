@@ -931,7 +931,7 @@ function renderProblem() {
   getElement("questionCategory").textContent = courses.find((course) => course.id === selectedCourse).title.replace(/（.*）$/, "");
   const problem = getElement("problem");
   problem.replaceChildren();
-  appendPhonicsText(problem, question.prompt);
+  appendPromptText(problem, question);
   const wordCard = getElement("wordCard");
   wordCard.replaceChildren();
   if (illustratedWords.has(question.word)) {
@@ -944,7 +944,15 @@ function renderProblem() {
     picture.height = 96;
     wordCard.append(picture);
   }
-  appendCardText(wordCard, buildCard(question));
+  wordCard.append(buildWordLine(question));
+  const cardText = buildCard(question);
+  // カードが英単語だけのとき（よみ方・音を出さない文字など）は、カタカナの行を出さない
+  if (cardText !== question.word) {
+    const kanaLine = document.createElement("span");
+    kanaLine.className = "card-kana";
+    appendCardText(kanaLine, cardText);
+    wordCard.append(kanaLine);
+  }
   wordCard.dataset.word = question.word;
   const meaningHint = getElement("meaningHint");
   const info = wordInfo[question.word];
@@ -961,6 +969,60 @@ function renderProblem() {
   document.querySelector(".answer-instruction").textContent = answerInstruction(question);
   renderChoices(question);
   updateModeStatus();
+}
+
+// 問題文の英単語・英字を目立たせる（ことばは大きく、つづりは色をかえる）
+function appendPromptText(element, question) {
+  question.prompt.split(/([a-z][a-z_-]*)/).forEach((part, index) => {
+    if (!part) return;
+    if (index % 2 === 0) {
+      element.append(part);
+      return;
+    }
+    const english = document.createElement("span");
+    english.className = part === question.word ? "prompt-word" : "prompt-letter";
+    english.lang = "en";
+    english.textContent = part;
+    element.append(english);
+  });
+}
+
+// カードの英単語。答えるところのつづりに色をつける（答えが文字のときは色をつけない）
+function focusLetterRange(question) {
+  if (!question.focus && !/^文字 /.test(question.prompt)) return null;
+  const word = question.word;
+  const spelling = spellingOf(question);
+  if (!spelling) return null;
+  if (spelling.includes("_")) {
+    const [vowel] = spelling.split("_");
+    const start = word.indexOf(vowel, 1);
+    return start < 0 || !word.endsWith("e") ? null : [[start, start + vowel.length], [word.length - 1, word.length]];
+  }
+  let start;
+  if (/はじめ/.test(question.prompt) || /^文字 /.test(question.prompt)) start = word.startsWith(spelling) ? 0 : -1;
+  else if (/さいご/.test(question.prompt)) start = word.endsWith(spelling) ? word.length - spelling.length : -1;
+  else if (/まんなか/.test(question.prompt)) start = word.indexOf(spelling, 1);
+  else start = word.indexOf(spelling);
+  return start < 0 ? null : [[start, start + spelling.length]];
+}
+
+function buildWordLine(question) {
+  const line = document.createElement("span");
+  line.className = "card-word";
+  line.lang = "en";
+  const word = question.word;
+  const ranges = focusLetterRange(question) || [];
+  let cursor = 0;
+  ranges.forEach(([start, end]) => {
+    if (start > cursor) line.append(word.slice(cursor, start));
+    const mark = document.createElement("span");
+    mark.className = "card-focus";
+    mark.textContent = word.slice(start, end);
+    line.append(mark);
+    cursor = end;
+  });
+  if (cursor < word.length) line.append(word.slice(cursor));
+  return line;
 }
 
 function shuffled(items) {
