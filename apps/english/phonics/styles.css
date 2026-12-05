@@ -293,6 +293,8 @@ main {
 
 .courses {
   display: grid;
+  /* 列の最小幅を内容に合わせず、画面幅に収める（320pxで横スクロールしないため） */
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   padding: 4px 0;
 }
@@ -986,6 +988,9 @@ main {
 /* フォニックス固有の表示（算数と共通の土台に追加） */
 .course-section { grid-column: 1 / -1; margin: 6px 0 -4px; color: #5f7a63; font-size: 0.85rem; font-weight: 750; }
 
+/* ことばの絵（問題の上に、ことばの文字の前に出す） */
+.word-picture { display: block; width: 96px; height: 96px; margin: 0 auto 6px; }
+
 .word-card {
   display: inline-block;
   min-width: 150px;
@@ -1113,6 +1118,24 @@ main {
 .course-section-items { display: grid; gap: 14px; margin-top: 12px; }
 
 .course-lock { margin: 6px 0 0; color: #899187; font-size: 0.8rem; }
+
+/* コースのむずかしさと学年のめやす */
+.course-level { display: block; margin-top: 2px; color: #5b6b5e; font-weight: 700; }
+
+/* 保護者向けのまとめ */
+.parent-summary { margin: 12px 0; padding: 12px 16px; border-radius: 14px; background: #f4f7ef; }
+.parent-summary ul { margin: 6px 0 0; padding-left: 1.2em; font-weight: 700; }
+
+/* 読み上げできないときの案内 */
+.speech-notice { margin: 6px auto 0; color: #6b5a00; font-size: 0.9rem; text-align: center; }
+
+/* とき直しずみのまちがいは、うすく表示する */
+.review-item.is-reviewed { opacity: 0.7; }
+
+/* ロック中のチャレンジは1行の予告にする */
+.challenge.is-locked { padding: 10px 14px; opacity: 0.75; }
+.challenge.is-locked > :not(b) { display: none; }
+.challenge.is-locked b::after { content: "（まちがえずにごうかく3回でひらく）"; margin-left: 6px; font-size: 0.85rem; font-weight: 400; }
 
 .reset-area { margin: 28px 0 0; text-align: center; }
 
