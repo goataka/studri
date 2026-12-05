@@ -81,32 +81,11 @@ const legacyAlphabetCourse = {
   box: "alphabet-3", red: "alphabet-3", top: "alphabet-3", yes: "alphabet-3",
 };
 
-// 文字ごとのれいことば（一覧表のれいのことば・ことばカナに基づく）
+// 文字ごとのれいのことば（音のくぎり・意味は words.js の phonicsWords）
 const letterExampleWords = {
-  a: { word: "apple", split: "ア(ッ)・プ・ル", joined: "アップル", meaning: "りんご" },
-  b: { word: "bus", split: "ブ・ア・ス", joined: "バス", meaning: "乗り物" },
-  c: { word: "cat", split: "ク・ア(ッ)・トゥ・オ", joined: "キャット", meaning: "ねこ" },
-  d: { word: "dog", split: "ドゥ・オ(ッ)・グ", joined: "ドッグ", meaning: "犬" },
-  e: { word: "egg", split: "エ(ッ)・グ", joined: "エッグ", meaning: "たまご" },
-  f: { word: "fish", split: "フ・ィ(ッ)・シュ", joined: "フィッシュ", meaning: "魚" },
-  g: { word: "gorilla", split: "グ・オ・ル・イ・ル・ア", joined: "ゴリラ", meaning: "動物" },
-  h: { word: "hat", split: "ハ(ッ)・トゥ・オ", joined: "ハット", meaning: "ぼうし" },
-  i: { word: "ink", split: "イ・ン・ク", joined: "インク", meaning: "インク" },
-  j: { word: "juice", split: "ジュー・ス", joined: "ジュース", meaning: "飲み物" },
-  k: { word: "king", split: "ク・イ・ン・グ", joined: "キング", meaning: "王様" },
-  l: { word: "lemon", split: "ル・エ・ム・オ・ン", joined: "レモン", meaning: "くだもの" },
-  m: { word: "milk", split: "ム・イ・ル・ク", joined: "ミルク", meaning: "ぎゅうにゅう" },
-  n: { word: "nut", split: "ヌ・ア(ッ)・ツ", joined: "ナッツ", meaning: "木の実" },
-  o: { word: "orange", split: "オ・ル・エ・ン・ジュ・イ", joined: "オレンジ", meaning: "くだもの" },
-  p: { word: "pen", split: "プ・エ・ン", joined: "ペン", meaning: "書くもの" },
-  r: { word: "robot", split: "ル・オ・ブ・オ(ッ)・トゥ・オ", joined: "ロボット", meaning: "ロボット" },
-  s: { word: "sun", split: "ス・ア・ン", joined: "サン", meaning: "太陽" },
-  t: { word: "tomato", split: "トゥ・オ・ム・ア・トゥ・オ", joined: "トマト", meaning: "やさい" },
-  u: { word: "umbrella", split: "ア・ン・ブ・ル・エ・ル・ア", joined: "アンブレラ", meaning: "かさ" },
-  v: { word: "violin", split: "ブ・ア・イ・オ・ル・イ・ン", joined: "バイオリン", meaning: "がっき" },
-  w: { word: "watch", split: "ウ・ォ(ッ)・チ", joined: "ウォッチ", meaning: "うでどけい" },
-  y: { word: "yo-yo", split: "ユ・オー・ユ・オー", joined: "ヨーヨー", meaning: "おもちゃ" },
-  z: { word: "zoo", split: "ズー", joined: "ズー", meaning: "動物園" },
+  a: "apple", b: "bus", c: "cat", d: "dog", e: "egg", f: "fish", g: "gorilla", h: "hat",
+  i: "ink", j: "juice", k: "king", l: "lemon", m: "milk", n: "nut", o: "orange", p: "pen",
+  r: "robot", s: "sun", t: "tomato", u: "umbrella", v: "violin", w: "watch", y: "yo-yo", z: "zoo",
 };
 
 // コースの難しさ（★1〜3）と、学年のめやす。おとなが確認しやすいよう、コースごとに決めて書く
@@ -141,146 +120,81 @@ const courses = [
 
 const questionBank = {
   alphabet: [
-    { level: 0, prompt: "sun のはじめの音はどれ？", word: "sun", display: "？・ア・ン", answer: "/s/", choices: ["/s/", "/m/", "/t/", "/f/"], explanation: "sun は ス の音で始まるよ。S の音を思い出そう。" },
-    { level: 0, prompt: "map のはじめの音はどれ？", word: "map", display: "？・ア・プ", answer: "/m/", choices: ["/m/", "/n/", "/b/", "/p/"], explanation: "map は ム の音で始まるよ。くちびるをとじて出す音だよ。" },
-    { level: 0, prompt: "fish のはじめの音はどれ？", word: "fish", display: "？(ッ)・シュ", answer: "/f/", choices: ["/f/", "/v/", "/s/", "/h/"], explanation: "fish は フ の音で始まるよ。" },
-    { level: 0, prompt: "dog のはじめの音はどれ？", word: "dog", display: "？(ッ)・グ", answer: "/d/", choices: ["/d/", "/b/", "/g/", "/t/"], explanation: "dog は ドゥ の音で始まるよ。" },
-    { level: 1, prompt: "bag のはじめの音を表す文字は？", word: "bag", display: "？・ア・グ", answer: "b", choices: ["b", "d", "p", "g"], explanation: "bag は b の音で始まることば。文字 b が ブ を表すよ。" },
-    { level: 1, prompt: "kite のはじめの音を表す文字は？", word: "kite", display: "？・アイ・ト", answer: "k", choices: ["k", "h", "t", "g"], explanation: "kite は ク の音で始まるよ。ここでは k がその音を表すよ。" },
-    { level: 2, prompt: "van のはじめの音はどれ？", word: "van", display: "？・ア・ン", answer: "/v/", choices: ["/v/", "/f/", "/w/", "/b/"], explanation: "van は ヴ の音で始まるよ。f の音とくべつしてみよう。" },
-    { level: 2, prompt: "zip のはじめの音を表す文字は？", word: "zip", display: "？・イ・プ", answer: "z", choices: ["z", "s", "j", "x"], explanation: "zip は ズ の音で始まるよ。文字 z の音だね。" },
-    { level: 3, prompt: "queen のはじめの音の組み合わせは？", word: "queen", display: "？・イー・ン", answer: "qu", choices: ["qu", "kw", "q", "ch"], explanation: "queen のはじめの音は ク・ウ。つづりでは qu がその音を表すよ。" },
-    { level: 3, prompt: "box のさいごの音はどれ？", word: "box", display: "ブ・オ・？", answer: "/ks/", choices: ["/ks/", "/s/", "/z/", "/k/"], explanation: "box の x はおわりで クス の音を表すよ。" },
-    { level: 0, prompt: "red のはじめの音を表す文字は？", word: "red", display: "？・エ・ド", answer: "r", choices: ["r", "h", "w", "d"], explanation: "red は r の音で始まることばだよ。" },
-    { level: 1, prompt: "top のはじめの音はどれ？", word: "top", display: "？・オ・プ", answer: "/t/", choices: ["/t/", "/d/", "/p/", "/k/"], explanation: "top は トゥ の音で始まるよ。" },
-    { level: 2, prompt: "jam のはじめの音を表す文字は？", word: "jam", display: "？・ア・ム", answer: "j", choices: ["j", "g", "y", "c"], explanation: "jam は ジ の音で始まるよ。文字 j が使われるね。" },
-    { level: 3, prompt: "yes のはじめの音はどれ？", word: "yes", display: "？・エ・ス", answer: "/j/", choices: ["/j/", "/dʒ/", "/i/", "/w/"], explanation: "yes の y はヤ行の音 ユ だよ。" },
+    { level: 0, prompt: "sun のはじめの音はどれ？", word: "sun", focus: [0, 0], answer: "/s/", choices: ["/s/", "/m/", "/t/", "/f/"], explanation: "sun は ス の音で始まるよ。S の音を思い出そう。" },
+    { level: 0, prompt: "map のはじめの音はどれ？", word: "map", focus: [0, 0], answer: "/m/", choices: ["/m/", "/n/", "/b/", "/p/"], explanation: "map は ム の音で始まるよ。くちびるをとじて出す音だよ。" },
+    { level: 0, prompt: "fish のはじめの音はどれ？", word: "fish", focus: [0, 0], answer: "/f/", choices: ["/f/", "/v/", "/s/", "/h/"], explanation: "fish は フ の音で始まるよ。" },
+    { level: 0, prompt: "dog のはじめの音はどれ？", word: "dog", focus: [0, 0], answer: "/d/", choices: ["/d/", "/b/", "/g/", "/t/"], explanation: "dog は ドゥ の音で始まるよ。" },
+    { level: 1, prompt: "bag のはじめの音を表す文字は？", word: "bag", focus: [0, 0], answer: "b", choices: ["b", "d", "p", "g"], explanation: "bag は b の音で始まることば。文字 b が ブ を表すよ。" },
+    { level: 1, prompt: "kite のはじめの音を表す文字は？", word: "kite", focus: [0, 0], answer: "k", choices: ["k", "h", "t", "g"], explanation: "kite は ク の音で始まるよ。ここでは k がその音を表すよ。" },
+    { level: 2, prompt: "van のはじめの音はどれ？", word: "van", focus: [0, 0], answer: "/v/", choices: ["/v/", "/f/", "/w/", "/b/"], explanation: "van は ヴ の音で始まるよ。f の音とくべつしてみよう。" },
+    { level: 2, prompt: "zip のはじめの音を表す文字は？", word: "zip", focus: [0, 0], answer: "z", choices: ["z", "s", "j", "x"], explanation: "zip は ズ の音で始まるよ。文字 z の音だね。" },
+    { level: 3, prompt: "queen のはじめの音の組み合わせは？", word: "queen", focus: [0, 1], answer: "qu", choices: ["qu", "kw", "q", "ch"], explanation: "queen のはじめの音は ク・ウ。つづりでは qu の2文字がその音を表すよ。" },
+    { level: 3, prompt: "box のさいごの音はどれ？", word: "box", focus: [2, 3], answer: "/ks/", choices: ["/ks/", "/s/", "/z/", "/k/"], explanation: "box の x はおわりで クス の音を表すよ。" },
+    { level: 0, prompt: "red のはじめの音を表す文字は？", word: "red", focus: [0, 0], answer: "r", choices: ["r", "h", "w", "d"], explanation: "red は r の音で始まることばだよ。" },
+    { level: 1, prompt: "top のはじめの音はどれ？", word: "top", focus: [0, 0], answer: "/t/", choices: ["/t/", "/d/", "/p/", "/k/"], explanation: "top は トゥ の音で始まるよ。" },
+    { level: 2, prompt: "jam のはじめの音を表す文字は？", word: "jam", focus: [0, 0], answer: "j", choices: ["j", "g", "y", "c"], explanation: "jam は ジュ の音で始まるよ。文字 j が使われるね。" },
+    { level: 3, prompt: "yes のはじめの音はどれ？", word: "yes", focus: [0, 0], answer: "/j/", choices: ["/j/", "/dʒ/", "/i/", "/w/"], explanation: "yes の y は ユ の音だよ。" },
   ],
   "short-vowels": [
-    { level: 0, prompt: "cat の母音 a の音はどれ？", word: "cat", display: "ク・？・ト", answer: "/æ/", choices: ["/æ/", "/e/", "/ɪ/", "/ʊ/"], explanation: "cat の a は短い ア の音だよ。" },
-    { level: 0, prompt: "bed の母音 e の音はどれ？", word: "bed", display: "ブ・？・ド", answer: "/e/", choices: ["/e/", "/æ/", "/iː/", "/ɒ/"], explanation: "bed の e は短い エ の音だよ。" },
-    { level: 0, prompt: "pig の母音 i の音はどれ？", word: "pig", display: "プ・？・グ", answer: "/ɪ/", choices: ["/ɪ/", "/aɪ/", "/e/", "/uː/"], explanation: "pig の i は短い イ の音だよ。" },
-    { level: 1, prompt: "hot の母音 o の音はどれ？", word: "hot", display: "ハ・？・ト", answer: "/ɒ/", choices: ["/ɒ/", "/oʊ/", "/ʌ/", "/ɔɪ/"], explanation: "hot の o は短い オ の音だよ。" },
-    { level: 1, prompt: "sun の母音 u の音はどれ？", word: "sun", display: "ス・？・ン", answer: "/ʌ/", choices: ["/ʌ/", "/uː/", "/ʊ/", "/ɒ/"], explanation: "sun の u は短い ア の音だよ。" },
-    { level: 1, prompt: "map のまんなかの音に合う文字は？", word: "m_p", display: "ム・？・プ", answer: "a", choices: ["a", "e", "i", "o"], explanation: "map は m-a-p。まんなかの a が短い ア の音を表すよ。" },
-    { level: 2, prompt: "hen のまんなかの音に合う文字は？", word: "h_n", display: "ハ・？・ン", answer: "e", choices: ["e", "a", "o", "i"], explanation: "hen は h-e-n。e が短い エ の音を表すよ。" },
-    { level: 2, prompt: "cup のまんなかの音はどれ？", word: "cup", display: "ク・？・プ", answer: "/ʌ/", choices: ["/ʌ/", "/ɪ/", "/e/", "/iː/"], explanation: "cup の u は短い ア の音だよ。" },
-    { level: 3, prompt: "fox のまんなかの音に合う文字は？", word: "f_x", display: "フ・？・クス", answer: "o", choices: ["o", "a", "i", "e"], explanation: "fox は f-o-x。o が短い オ の音を表すよ。" },
-    { level: 3, prompt: "web のまんなかの音はどれ？", word: "web", display: "ウ・？・ブ", answer: "/e/", choices: ["/e/", "/æ/", "/ɒ/", "/ʊ/"], explanation: "web の e は短い エ の音だよ。" },
-    { level: 0, prompt: "fin の母音 i の音はどれ？", word: "fin", display: "フ・？・ン", answer: "/ɪ/", choices: ["/ɪ/", "/iː/", "/e/", "/ʌ/"], explanation: "fin の i は短い イ の音だよ。" },
-    { level: 2, prompt: "bag の母音 a の音はどれ？", word: "bag", display: "ブ・？・グ", answer: "/æ/", choices: ["/æ/", "/e/", "/ɑː/", "/ɒ/"], explanation: "bag の a は短い ア の音だよ。" },
+    { level: 0, prompt: "cat の母音 a の音はどれ？", word: "cat", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɪ/", "/ʊ/"], explanation: "cat の a は短い ア の音だよ。" },
+    { level: 0, prompt: "bed の母音 e の音はどれ？", word: "bed", focus: [1, 1], answer: "/e/", choices: ["/e/", "/æ/", "/iː/", "/ɒ/"], explanation: "bed の e は短い エ の音だよ。" },
+    { level: 0, prompt: "pig の母音 i の音はどれ？", word: "pig", focus: [1, 1], answer: "/ɪ/", choices: ["/ɪ/", "/aɪ/", "/e/", "/uː/"], explanation: "pig の i は短い イ の音だよ。" },
+    { level: 1, prompt: "hot の母音 o の音はどれ？", word: "hot", focus: [1, 1], answer: "/ɒ/", choices: ["/ɒ/", "/oʊ/", "/ʌ/", "/ɔɪ/"], explanation: "hot の o は短い オ の音だよ。" },
+    { level: 1, prompt: "sun の母音 u の音はどれ？", word: "sun", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/uː/", "/ʊ/", "/ɒ/"], explanation: "sun の u は短い ア の音だよ。" },
+    { level: 1, prompt: "map のまんなかの音に合う文字は？", word: "map", focus: [1, 1], answer: "a", choices: ["a", "e", "i", "o"], explanation: "map は m-a-p。まんなかの a が短い ア の音を表すよ。" },
+    { level: 2, prompt: "hen のまんなかの音に合う文字は？", word: "hen", focus: [1, 1], answer: "e", choices: ["e", "a", "o", "i"], explanation: "hen は h-e-n。e が短い エ の音を表すよ。" },
+    { level: 2, prompt: "cup のまんなかの音はどれ？", word: "cup", focus: [1, 1], answer: "/ʌ/", choices: ["/ʌ/", "/ɪ/", "/e/", "/iː/"], explanation: "cup の u は短い ア の音だよ。" },
+    { level: 3, prompt: "fox のまんなかの音に合う文字は？", word: "fox", focus: [1, 1], answer: "o", choices: ["o", "a", "i", "e"], explanation: "fox は f-o-x。o が短い オ の音を表すよ。" },
+    { level: 3, prompt: "web のまんなかの音はどれ？", word: "web", focus: [1, 1], answer: "/e/", choices: ["/e/", "/æ/", "/ɒ/", "/ʊ/"], explanation: "web の e は短い エ の音だよ。" },
+    { level: 0, prompt: "fin の母音 i の音はどれ？", word: "fin", focus: [1, 1], answer: "/ɪ/", choices: ["/ɪ/", "/iː/", "/e/", "/ʌ/"], explanation: "fin の i は短い イ の音だよ。" },
+    { level: 2, prompt: "bag の母音 a の音はどれ？", word: "bag", focus: [1, 1], answer: "/æ/", choices: ["/æ/", "/e/", "/ɑː/", "/ɒ/"], explanation: "bag の a は短い ア の音だよ。" },
   ],
   "consonant-teams": [
-    { level: 0, prompt: "ship の sh が表すはじめの音は？", word: "ship", display: "？・イ・プ", answer: "/ʃ/", choices: ["/ʃ/", "/s/", "/tʃ/", "/h/"], explanation: "sh は2文字で シュ の音を表すよ。" },
-    { level: 0, prompt: "chin の ch が表すはじめの音は？", word: "chin", display: "？・イ・ン", answer: "/tʃ/", choices: ["/tʃ/", "/ʃ/", "/k/", "/dʒ/"], explanation: "ch は2文字で チ の音を表すよ。" },
-    { level: 0, prompt: "thin の th が表すはじめの音は？", word: "thin", display: "？・イ・ン", answer: "/θ/", choices: ["/θ/", "/ð/", "/f/", "/t/"], explanation: "thin の th は ス（息の音） の音。したさきを歯のあいだに軽く出すよ。" },
-    { level: 1, prompt: "this の th が表すはじめの音は？", word: "this", display: "？・イ・ス", answer: "/ð/", choices: ["/ð/", "/θ/", "/d/", "/z/"], explanation: "this の th は声を出す ズ（声の音） の音だよ。" },
-    { level: 1, prompt: "phone の ph が表すはじめの音は？", word: "phone", display: "？・オ・ン", answer: "/f/", choices: ["/f/", "/p/", "/h/", "/v/"], explanation: "ph は フ の音を表すつづりだよ。" },
-    { level: 1, prompt: "white の wh が表すはじめの音は？", word: "white", display: "？・ワ・イ・ト", answer: "ホ", choices: ["ホ", "ウ", "フ", "ハ"], explanation: "white の wh は「ホ」と読むよ。ホワイト（白）の音だね。" },
-    { level: 2, prompt: "ring の ng が表すさいごの音は？", word: "ring", display: "リ・？", answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/k/"], explanation: "ng はおわりで ング の音を表すことがあるよ。" },
-    { level: 2, prompt: "duck の ck が表すさいごの音は？", word: "duck", display: "ド・ア・？", answer: "/k/", choices: ["/k/", "/s/", "/tʃ/", "/g/"], explanation: "ck は2文字で ク の音を表すよ。" },
-    { level: 3, prompt: "shop の sh が表すはじめの音は？", word: "shop", display: "？・オ・プ", answer: "/ʃ/", choices: ["/ʃ/", "/tʃ/", "/ʒ/", "/s/"], explanation: "shop の sh は シュ の音だよ。" },
-    { level: 3, prompt: "chat の ch が表すはじめの音は？", word: "chat", display: "？・ア・ト", answer: "/tʃ/", choices: ["/tʃ/", "/ʃ/", "/k/", "/h/"], explanation: "chat の ch は チ の音だよ。" },
-    { level: 1, prompt: "bath の th が表すさいごの音は？", word: "bath", display: "ブ・ア・？", answer: "/θ/", choices: ["/θ/", "/ð/", "/t/", "/f/"], explanation: "bath の th は声を出さない ス（息の音） の音だよ。" },
-    { level: 2, prompt: "sing の ng が表すさいごの音は？", word: "sing", display: "ス・イ・？", answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/dʒ/"], explanation: "sing の ng は ング の音だよ。" },
+    { level: 0, prompt: "ship の sh が表すはじめの音は？", word: "ship", focus: [0, 0], answer: "/ʃ/", choices: ["/ʃ/", "/s/", "/tʃ/", "/h/"], explanation: "sh は2文字で シュ の音を表すよ。" },
+    { level: 0, prompt: "chin の ch が表すはじめの音は？", word: "chin", focus: [0, 0], answer: "/tʃ/", choices: ["/tʃ/", "/ʃ/", "/k/", "/dʒ/"], explanation: "ch は2文字で チ の音を表すよ。" },
+    { level: 0, prompt: "thin の th が表すはじめの音は？", word: "thin", focus: [0, 0], answer: "/θ/", choices: ["/θ/", "/ð/", "/f/", "/t/"], explanation: "thin の th は ス（息の音） の音。したさきを歯のあいだに軽く出すよ。" },
+    { level: 1, prompt: "this の th が表すはじめの音は？", word: "this", focus: [0, 0], answer: "/ð/", choices: ["/ð/", "/θ/", "/d/", "/z/"], explanation: "this の th は声を出す ズ（声の音） の音だよ。" },
+    { level: 1, prompt: "phone の ph が表すはじめの音は？", word: "phone", focus: [0, 0], answer: "/f/", choices: ["/f/", "/p/", "/h/", "/v/"], explanation: "ph は フ の音を表すつづりだよ。" },
+    { level: 1, prompt: "white の wh が表すはじめの音は？", word: "white", focus: [0, 0], answer: "/w/", choices: ["/w/", "/h/", "/f/", "/v/"], explanation: "white の wh は ウ の音だよ。カタカナでは「ホワイト」と書くけれど、英語では ウ に近い音だよ。" },
+    { level: 2, prompt: "ring の ng が表すさいごの音は？", word: "ring", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/k/"], explanation: "ng はおわりで ング の音を表すことがあるよ。" },
+    { level: 2, prompt: "duck の ck が表すさいごの音は？", word: "duck", focus: [2, 2], answer: "/k/", choices: ["/k/", "/s/", "/tʃ/", "/g/"], explanation: "ck は2文字で ク の音を表すよ。" },
+    { level: 3, prompt: "shop の sh が表すはじめの音は？", word: "shop", focus: [0, 0], answer: "/ʃ/", choices: ["/ʃ/", "/tʃ/", "/ʒ/", "/s/"], explanation: "shop の sh は シュ の音だよ。" },
+    { level: 3, prompt: "chat の ch が表すはじめの音は？", word: "chat", focus: [0, 0], answer: "/tʃ/", choices: ["/tʃ/", "/ʃ/", "/k/", "/h/"], explanation: "chat の ch は チ の音だよ。" },
+    { level: 1, prompt: "bath の th が表すさいごの音は？", word: "bath", focus: [2, 2], answer: "/θ/", choices: ["/θ/", "/ð/", "/t/", "/f/"], explanation: "bath の th は声を出さない ス（息の音） の音だよ。" },
+    { level: 2, prompt: "sing の ng が表すさいごの音は？", word: "sing", focus: [2, 3], answer: "/ŋ/", choices: ["/ŋ/", "/n/", "/g/", "/dʒ/"], explanation: "sing の ng は ング の音だよ。" },
   ],
   "silent-e": [
-    { level: 0, prompt: "cap に e をつけた cape の a はどの音？", word: "cape", display: "ク・？・プ", answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/e/", "/ɑː/"], explanation: "おわりの e は発音しないけれど、a をアルファベットの名前に近い エイ にするよ。" },
-    { level: 0, prompt: "kit に e をつけた kite の i はどの音？", word: "kite", display: "ク・？・ト", answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "おわりの e で i が アイ の音になるよ。" },
-    { level: 0, prompt: "hop に e をつけた hope の o はどの音？", word: "hope", display: "ハ・？・プ", answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ɔː/", "/ʌ/"], explanation: "おわりの e で o が オウ の音になるよ。" },
-    { level: 1, prompt: "cub に e をつけた cube の u はどの音？", word: "cube", display: "ク・？・ブ", answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/uː/"], explanation: "おわりの e で u が ユー の音になることばがあるよ。" },
-    { level: 1, prompt: "mad と made。おわりで発音しない文字は？", word: "made", display: "マ・ド・？", answer: "e", choices: ["e", "a", "d", "m"], explanation: "made のさいごの e は発音しないサイレントeだよ。" },
-    { level: 1, prompt: "not と note。おわりで発音しない文字は？", word: "note", display: "ノ・ト・？", answer: "e", choices: ["e", "o", "t", "n"], explanation: "note のさいごの e は発音しないよ。o の音がかわる合図だね。" },
-    { level: 2, prompt: "fin と fine。母音 i がかわる理由は？", word: "fine", display: "フ・イ・ン・？", answer: "さいごのe", choices: ["さいごのe", "はじめのf", "おわりのn", "母音がない"], explanation: "おわりの e が i の音を アイ にかえるよ。" },
-    { level: 2, prompt: "pet と Pete。母音 e の音がかわる合図は？", word: "Pete", display: "ペ・ト・？", answer: "さいごのe", choices: ["さいごのe", "はじめのP", "おわりのt", "文字が2つ"], explanation: "おわりの e によって、母音がアルファベットの名前の音になるよ。" },
-    { level: 3, prompt: "tap と tape。おわりの e の音は？", word: "tape", display: "ト・エイ・プ・？", answer: "発音しない", choices: ["発音しない", "/e/", "/iː/", "/ə/"], explanation: "サイレントeはおわりで発音せず、前の母音の音にえいきょうするよ。" },
-    { level: 3, prompt: "cut と cute。cute の u はどの音？", word: "cute", display: "キュ・？・ト", answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/aɪ/"], explanation: "cute の u は ユー の音。さいごの e は発音しないよ。" },
-    { level: 2, prompt: "hop と hope。hope の o はどの音？", word: "hope", display: "ハ・？・プ", answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ʌ/", "/ɔɪ/"], explanation: "hope の o は オウ。おわりの e が合図だよ。" },
-    { level: 3, prompt: "rid と ride。ride の i はどの音？", word: "ride", display: "ラ・？・ド", answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "ride の i は アイ の音だよ。" },
+    { level: 0, prompt: "cap に e をつけた cape の a はどの音？", word: "cape", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/e/", "/ɑː/"], explanation: "おわりの e は発音しないけれど、a をアルファベットの名前に近い エイ にするよ。" },
+    { level: 0, prompt: "kit に e をつけた kite の i はどの音？", word: "kite", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "おわりの e で i が アイ の音になるよ。" },
+    { level: 0, prompt: "hop に e をつけた hope の o はどの音？", word: "hope", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ɔː/", "/ʌ/"], explanation: "おわりの e で o が オウ の音になるよ。" },
+    { level: 1, prompt: "cub に e をつけた cube の u はどの音？", word: "cube", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/uː/"], explanation: "おわりの e で u が ユー の音になることばがあるよ。" },
+    { level: 1, prompt: "mad と made。おわりで発音しない文字は？", word: "made", card: "mad？", answer: "e", choices: ["e", "a", "d", "m"], explanation: "made のさいごの e は発音しないサイレントeだよ。" },
+    { level: 1, prompt: "not と note。おわりで発音しない文字は？", word: "note", card: "not？", answer: "e", choices: ["e", "o", "t", "n"], explanation: "note のさいごの e は発音しないよ。o の音がかわる合図だね。" },
+    { level: 2, prompt: "fin と fine。母音 i がかわる理由は？", word: "fine", card: "fin？", answer: "さいごのe", choices: ["さいごのe", "はじめのf", "おわりのn", "母音がない"], explanation: "おわりの e が i の音を アイ にかえるよ。" },
+    { level: 2, prompt: "pet と Pete。母音 e の音がかわる合図は？", word: "Pete", card: "pet？", answer: "さいごのe", choices: ["さいごのe", "はじめのP", "おわりのt", "文字が2つ"], explanation: "おわりの e によって、母音がアルファベットの名前の音になるよ。" },
+    { level: 3, prompt: "tap と tape。おわりの e の音は？", word: "tape", card: "tap？", answer: "発音しない", choices: ["発音しない", "/e/", "/iː/", "/ə/"], explanation: "サイレントeはおわりで発音せず、前の母音の音にえいきょうするよ。" },
+    { level: 3, prompt: "cut と cute。cute の u はどの音？", word: "cute", focus: [1, 1], answer: "/juː/", choices: ["/juː/", "/ʌ/", "/ʊ/", "/aɪ/"], explanation: "cute の u は ユー の音。さいごの e は発音しないよ。" },
+    { level: 2, prompt: "hop と hope。hope の o はどの音？", word: "hope", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ʌ/", "/ɔɪ/"], explanation: "hope の o は オウ。おわりの e が合図だよ。" },
+    { level: 3, prompt: "rid と ride。ride の i はどの音？", word: "ride", focus: [1, 2], answer: "/aɪ/", choices: ["/aɪ/", "/ɪ/", "/iː/", "/eɪ/"], explanation: "ride の i は アイ の音だよ。" },
   ],
   "vowel-teams": [
-    { level: 0, prompt: "rain の ai が表す母音の音は？", word: "rain", display: "レ・？・ン", answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/iː/", "/aɪ/"], explanation: "rain の ai は エイ の音を表すよ。" },
-    { level: 0, prompt: "seed の ee が表す母音の音は？", word: "seed", display: "ス・？・ド", answer: "/iː/", choices: ["/iː/", "/ɪ/", "/eɪ/", "/uː/"], explanation: "seed の ee は イー の音を表すよ。" },
-    { level: 0, prompt: "boat の oa が表す母音の音は？", word: "boat", display: "ブ・？・ト", answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ɔɪ/", "/aʊ/"], explanation: "boat の oa は オウ の音を表すよ。" },
-    { level: 1, prompt: "moon の oo が表す母音の音は？", word: "moon", display: "ム・？・ン", answer: "/uː/", choices: ["/uː/", "/ʊ/", "/ʌ/", "/ɔː/"], explanation: "moon の oo は ウー の音だよ。" },
-    { level: 1, prompt: "book の oo が表す母音の音は？", word: "book", display: "ブ・？・ク", answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/oʊ/", "/ɒ/"], explanation: "book の oo は moon とちがって、短い ウ の音だよ。" },
-    { level: 1, prompt: "seed のまんなかの音に合うつづりは？", word: "s__d", display: "ス・？・ド", answer: "ee", choices: ["ee", "ea", "ai", "oa"], explanation: "seed は ee が イー の音を表すよ。" },
-    { level: 2, prompt: "play の ay が表す母音の音は？", word: "play", display: "プ・ル・？", answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/aɪ/", "/ɔɪ/"], explanation: "play の ay は エイ の音を表すよ。" },
-    { level: 2, prompt: "coin の oi が表す母音の音は？", word: "coin", display: "ク・？・ン", answer: "/ɔɪ/", choices: ["/ɔɪ/", "/oʊ/", "/aɪ/", "/aʊ/"], explanation: "coin の oi は オイ の音だよ。" },
-    { level: 3, prompt: "cloud の ou が表す母音の音は？", word: "cloud", display: "ク・ル・？・ド", answer: "/aʊ/", choices: ["/aʊ/", "/oʊ/", "/uː/", "/ɔɪ/"], explanation: "cloud の ou は アウ の音を表すよ。" },
-    { level: 3, prompt: "train の ai が表す母音の音は？", word: "train", display: "ト・ラ・？・ン", answer: "/eɪ/", choices: ["/eɪ/", "/aɪ/", "/æ/", "/e/"], explanation: "train の ai は エイ の音だよ。" },
-    { level: 2, prompt: "day の ay が表す母音の音は？", word: "day", display: "ド・？", answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/aɪ/", "/iː/"], explanation: "day の ay は エイ の音を表すよ。" },
-    { level: 3, prompt: "book の oo が表す母音の音は？", word: "book", display: "ブ・？・ク", answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/əʊ/", "/ɪ/"], explanation: "book の oo は短い ウ の音だよ。" },
+    { level: 0, prompt: "rain の ai が表す母音の音は？", word: "rain", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/iː/", "/aɪ/"], explanation: "rain の ai は エイ の音を表すよ。" },
+    { level: 0, prompt: "seed の ee が表す母音の音は？", word: "seed", focus: [1, 1], answer: "/iː/", choices: ["/iː/", "/ɪ/", "/eɪ/", "/uː/"], explanation: "seed の ee は イー の音を表すよ。" },
+    { level: 0, prompt: "boat の oa が表す母音の音は？", word: "boat", focus: [1, 2], answer: "/oʊ/", choices: ["/oʊ/", "/ɒ/", "/ɔɪ/", "/aʊ/"], explanation: "boat の oa は オウ の音を表すよ。" },
+    { level: 1, prompt: "moon の oo が表す母音の音は？", word: "moon", focus: [1, 1], answer: "/uː/", choices: ["/uː/", "/ʊ/", "/ʌ/", "/ɔː/"], explanation: "moon の oo は ウー の音だよ。" },
+    { level: 1, prompt: "book の oo が表す母音の音は？", word: "book", focus: [1, 1], answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/oʊ/", "/ɒ/"], explanation: "book の oo は moon とちがって、短い ウ の音だよ。" },
+    { level: 1, prompt: "seed のまんなかの音に合うつづりは？", word: "seed", focus: [1, 1], answer: "ee", choices: ["ee", "ea", "ai", "oa"], explanation: "seed は ee が イー の音を表すよ。" },
+    { level: 2, prompt: "play の ay が表す母音の音は？", word: "play", focus: [2, 3], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/aɪ/", "/ɔɪ/"], explanation: "play の ay は エイ の音を表すよ。" },
+    { level: 2, prompt: "coin の oi が表す母音の音は？", word: "coin", focus: [1, 2], answer: "/ɔɪ/", choices: ["/ɔɪ/", "/oʊ/", "/aɪ/", "/aʊ/"], explanation: "coin の oi は オイ の音だよ。" },
+    { level: 3, prompt: "cloud の ou が表す母音の音は？", word: "cloud", focus: [2, 3], answer: "/aʊ/", choices: ["/aʊ/", "/oʊ/", "/uː/", "/ɔɪ/"], explanation: "cloud の ou は アウ の音を表すよ。" },
+    { level: 3, prompt: "train の ai が表す母音の音は？", word: "train", focus: [2, 3], answer: "/eɪ/", choices: ["/eɪ/", "/aɪ/", "/æ/", "/e/"], explanation: "train の ai は エイ の音だよ。" },
+    { level: 2, prompt: "day の ay が表す母音の音は？", word: "day", focus: [1, 2], answer: "/eɪ/", choices: ["/eɪ/", "/æ/", "/aɪ/", "/iː/"], explanation: "day の ay は エイ の音を表すよ。" },
+    { level: 3, prompt: "book の oo が表す母音の音は？", word: "book", focus: [1, 1], answer: "/ʊ/", choices: ["/ʊ/", "/uː/", "/əʊ/", "/ɪ/"], explanation: "book の oo は短い ウ の音だよ。" },
   ],
 };
 
-const wordInfo = {
-  "sun": { split: "ス・ア・ン", joined: "サン", meaning: "太陽" },
-  "map": { split: "ム・ア(ッ)・プ", joined: "マップ", meaning: "地図" },
-  "fish": { split: "フ・ィ(ッ)・シュ", joined: "フィッシュ", meaning: "魚" },
-  "dog": { split: "ドゥ・オ(ッ)・グ", joined: "ドッグ", meaning: "犬" },
-  "bag": { split: "ブ・ア(ッ)・グ", joined: "バッグ", meaning: "かばん" },
-  "kite": { split: "ク・ア・イ・トゥ・オ", joined: "カイト", meaning: "たこ" },
-  "van": { split: "ヴ・ア・ン", joined: "ヴァン", meaning: "ちいさなバン" },
-  "zip": { split: "ズ・イ(ッ)・プ", joined: "ジップ", meaning: "ファスナー" },
-  "queen": { split: "ク・イー・ン", joined: "クイーン", meaning: "女王" },
-  "box": { split: "ブ・オ(ッ)・ク・ス", joined: "ボックス", meaning: "箱" },
-  "red": { split: "ル・エ(ッ)・ドゥ・オ", joined: "レッド", meaning: "赤" },
-  "top": { split: "トゥ・オ(ッ)・プ", joined: "トップ", meaning: "てっぺん" },
-  "jam": { split: "ジュ・ア・ム", joined: "ジャム", meaning: "ジャム" },
-  "yes": { split: "イ・エ・ス", joined: "イエス", meaning: "はい" },
-  "cat": { split: "ク・ア(ッ)・トゥ・オ", joined: "キャット", meaning: "ねこ" },
-  "bed": { split: "ブ・エ(ッ)・ドゥ・オ", joined: "ベッド", meaning: "ベッド" },
-  "pig": { split: "プ・イ(ッ)・グ", joined: "ピッグ", meaning: "ぶた" },
-  "hot": { split: "ハ・オ(ッ)・トゥ・オ", joined: "ホット", meaning: "あつい" },
-  "hen": { split: "ハ・エ・ン", joined: "ヘン", meaning: "めすのニワトリ" },
-  "cup": { split: "ク・ア(ッ)・プ", joined: "カップ", meaning: "カップ" },
-  "fox": { split: "フ・ォ(ッ)・ク・ス", joined: "フォックス", meaning: "キツネ" },
-  "web": { split: "ウ・ェ・ブ", joined: "ウェブ", meaning: "クモのす" },
-  "fin": { split: "フ・ィ・ン", joined: "フィン", meaning: "ひれ" },
-  "ship": { split: "シュ・イ(ッ)・プ", joined: "シップ", meaning: "船" },
-  "chin": { split: "チ・ン", joined: "チン", meaning: "あご" },
-  "thin": { split: "ス・イ・ン", joined: "シン", meaning: "うすい、ほそい" },
-  "this": { split: "ズ・イ・ス", joined: "ディス", meaning: "これ" },
-  "phone": { split: "フ・ォ・ン", joined: "フォン", meaning: "電話" },
-  "whale": { split: "ウ・ェ・イ・ル", joined: "ウェイル", meaning: "クジラ" },
-  "ring": { split: "ル・イ・ン・グ", joined: "リング", meaning: "ゆびわ" },
-  "duck": { split: "ドゥ・ア(ッ)・ク", joined: "ダック", meaning: "アヒル" },
-  "shop": { split: "シュ・オ(ッ)・プ", joined: "ショップ", meaning: "店" },
-  "chat": { split: "チ・ア(ッ)・トゥ・オ", joined: "チャット", meaning: "おしゃべり" },
-  "bath": { split: "ブ・ア・ス", joined: "バス", meaning: "おふろ" },
-  "sing": { split: "シュ・イ・ン・グ", joined: "シング", meaning: "歌う" },
-  "cape": { split: "ク・エ・イ・プ", joined: "ケイプ", meaning: "マント" },
-  "hope": { split: "ハ・オー・プ", joined: "ホープ", meaning: "きぼう" },
-  "cube": { split: "ク・ユー・ブ", joined: "キューブ", meaning: "立方体" },
-  "made": { split: "ム・エ・イ・ドゥ・オ", joined: "メイド", meaning: "作られた" },
-  "note": { split: "ヌ・オー・トゥ・オ", joined: "ノート", meaning: "メモ" },
-  "fine": { split: "フ・ァ・イ・ン", joined: "ファイン", meaning: "元気な、すばらしい" },
-  "Pete": { split: "プ・イー・トゥ・オ", joined: "ピート", meaning: "人名" },
-  "tape": { split: "トゥ・エー・プ", joined: "テープ", meaning: "テープ" },
-  "cute": { split: "ク・ユー・トゥ・オ", joined: "キュート", meaning: "かわいい" },
-  "ride": { split: "ル・ア・イ・ドゥ・オ", joined: "ライド", meaning: "乗る" },
-  "rain": { split: "ル・エ・イ・ン", joined: "レイン", meaning: "雨" },
-  "seed": { split: "ス・イー・ドゥ・オ", joined: "シード", meaning: "たね" },
-  "boat": { split: "ブ・オー・トゥ・オ", joined: "ボート", meaning: "ボート" },
-  "moon": { split: "ムー・ン", joined: "ムーン", meaning: "月" },
-  "book": { split: "ブ(ッ)・ク", joined: "ブック", meaning: "本" },
-  "play": { split: "プ・ル・エ・イ", joined: "プレイ", meaning: "遊ぶ" },
-  "coin": { split: "ク・オ・イ・ン", joined: "コイン", meaning: "お金" },
-  "cloud": { split: "ク・ル・ア・ウ・ドゥ・オ", joined: "クラウド", meaning: "雲" },
-  "train": { split: "トゥ・オ・ル・エ・イ・ン", joined: "トレイン", meaning: "電車" },
-  "day": { split: "ドゥ・エ・イ", joined: "デイ", meaning: "日" },
-  "m_p": { split: "ム・ア(ッ)・プ", joined: "マップ", meaning: "地図" },
-  "h_n": { split: "ハ・エ・ン", joined: "ヘン", meaning: "めすのニワトリ" },
-  "f_x": { split: "フ・ォ(ッ)・ク・ス", joined: "フォックス", meaning: "キツネ" },
-  "s__d": { split: "シュ・イー・ドゥ・オ", joined: "シード", meaning: "たね" },
-};
-
-for (const example of Object.values(letterExampleWords)) {
-  if (!wordInfo[example.word]) {
-    wordInfo[example.word] = { split: example.split, joined: example.joined, meaning: example.meaning };
-  }
-}
+// ことばの音のくぎり・カタカナ・意味は words.js にまとめている
+const wordInfo = phonicsWords;
 
 // 結果と説明では、弱い「ア」を「ア（弱い）」と書く（ボタンの選択肢は「ア」のまま）
 const phonicsResultSounds = { "/ʌ/": "ア（弱い）", "/ə/": "ア（弱い）" };
@@ -295,6 +209,16 @@ function kanaOfLetter(letter) {
 function soundLabelOf(answer) {
   return phonicsLetterResultSounds[answer] || phonicsResultSounds[answer]
     || phonicsSounds[answer] || phonicsLetterSounds[answer] || answer;
+}
+
+// 問題カード：音のくぎりのうち、答えの位置（focus）を1つの「？」にする
+// 「ッ」は前の音に付く決まりなので、答えの音に付いていれば「？(ッ)」とする
+function buildCard(question) {
+  if (question.card) return question.card;
+  const syllables = wordInfo[question.word].split.split("・");
+  const [start, end] = question.focus;
+  const tail = syllables[end].endsWith("(ッ)") ? "(ッ)" : "";
+  return [...syllables.slice(0, start), `？${tail}`, ...syllables.slice(end + 1)].join("・");
 }
 
 function pickDistinct(candidates, count, keyOf) {
@@ -313,9 +237,9 @@ function pickDistinct(candidates, count, keyOf) {
 function buildLetterQuestions(course) {
   const questions = [];
   course.letters.forEach((letter) => {
-    const example = letterExampleWords[letter];
+    const word = letterExampleWords[letter];
+    const example = { word, ...wordInfo[word] };
     const kana = phonicsLetterSounds[letter];
-    const display = ["？", ...example.split.split("・").slice(1)].join("・");
     const candidates = Object.keys(phonicsLetterSounds)
       .filter((other) => other !== letter && phonicsLetterSounds[other] !== kana)
       .sort((left, right) => Number(course.letters.includes(right)) - Number(course.letters.includes(left)));
@@ -326,21 +250,22 @@ function buildLetterQuestions(course) {
       level: 0,
       prompt: `${example.word} のはじめの音を表す文字は？`,
       word: example.word,
-      display,
+      focus: [0, 0],
       answer: letter,
       choices: [letter, ...distractors],
       explanation: `${example.word} は ${letter} の音で始まることばだよ。`,
-      hint: `${example.word}（${example.joined}）のはじめの音を、ローマ字で考えてみよう。`,
+      hint: `${example.word}（${example.kana}）のはじめの音を、ローマ字で考えてみよう。`,
       letterSound: true,
     });
     questions.push({
       level: 1,
       prompt: `文字 ${letter} の音はどれ？`,
       word: example.word,
+      card: example.word,
       answer: soundAnswer,
       choices: [soundAnswer, ...distractors.map((other) => phonicsLetterSounds[other])],
-      explanation: `${letter} の音は ${kanaOfLetter(letter)} だよ。れい：${example.word}（${example.joined}）。`,
-      hint: `${example.word}（${example.joined}）のはじめの音だよ。`,
+      explanation: `${letter} の音は ${kanaOfLetter(letter)} だよ。れい：${example.word}（${example.kana}）。`,
+      hint: `${example.word}（${example.kana}）のはじめの音だよ。`,
     });
   });
   return questions;
@@ -390,14 +315,6 @@ function buildHint(question) {
   return "つづりと意味をよく見て、もういちど考えてみよう。";
 }
 
-// かだいのことばは、音のくぎり・意味をよみじょうほう（wordInfo）にも登録する
-for (const lesson of patternLessons) {
-  for (const row of lesson.rows) {
-    if (!wordInfo[row.word]) {
-      wordInfo[row.word] = { split: row.split, joined: row.kana, meaning: row.meaning };
-    }
-  }
-}
 
 function soundChoicesExcept(sounds, answer) {
   return pickDistinct(sounds.filter((sound) => sound !== answer), 3, (sound) => sound);
@@ -409,10 +326,10 @@ function buildPatternQuestions(lesson) {
     level: Math.min(3, Math.floor((index * 4) / lesson.rows.length)),
     prompt: `${row.word} の ${row.pattern} の音はどれ？`,
     word: row.word,
-    display: row.display,
+    focus: row.focus,
     answer: row.sound,
     choices: [row.sound, ...soundChoicesExcept(sounds, row.sound)],
-    explanation: `${row.word}（${row.kana}）の ${row.pattern} は「${row.sound}」と読むよ。`,
+    explanation: `${row.word} の ${row.pattern} は「${phonicsSounds[row.sound] || row.sound}」と読むよ。`,
   }));
 }
 
@@ -422,7 +339,7 @@ function buildTrickyQuestions(lesson) {
     level: Math.min(3, Math.floor((index * 4) / lesson.words.length)),
     prompt: `${word} のよみ方はどれ？`,
     word,
-    display: word,
+    card: word,
     answer: reading,
     choices: [reading, ...soundChoicesExcept(readings, reading)],
     explanation: `${word} は「${reading}」と読むよ。ルールどおりには読めないことばだよ。`,
@@ -439,7 +356,7 @@ for (const lesson of trickyWordLessons) {
 const wordsBySound = new Map();
 for (const pool of Object.values(questionBank)) {
   for (const question of pool) {
-    if (!wordInfo[question.word] || question.word.includes("_")) continue;
+    if (!wordInfo[question.word]) continue;
     // 「まんなかの文字」「発音しない文字」などの文字の問題は、音の例にふくめない
     if (phonicsLetterSounds[question.answer] && !question.letterSound) continue;
     const key = soundLabelOf(question.answer);
@@ -957,7 +874,7 @@ function renderProblem() {
     picture.height = 96;
     wordCard.append(picture);
   }
-  wordCard.append(document.createTextNode(question.display || question.word));
+  wordCard.append(document.createTextNode(buildCard(question)));
   wordCard.dataset.word = question.word;
   const meaningHint = getElement("meaningHint");
   const info = wordInfo[question.word];
@@ -1120,7 +1037,7 @@ function createSoundExamples(question) {
   if (!words.length) return null;
   const examples = document.createElement("p");
   examples.className = "sound-examples";
-  examples.textContent = `おなじ音のほかのことば：${words.map((word) => `${word}（${wordInfo[word].joined}）`).join("・")}`;
+  examples.textContent = `おなじ音のほかのことば：${words.map((word) => `${word}（${wordInfo[word].kana}）`).join("・")}`;
   return examples;
 }
 
@@ -1129,7 +1046,7 @@ function createWordInfo(word) {
   const box = document.createElement("p");
   box.className = "word-info";
   if (!info) return box;
-  box.append(`音のくぎり：${info.split}`, document.createElement("br"), `つなげると：${info.joined}`);
+  box.append(`音のくぎり：${info.split}`, document.createElement("br"), `カタカナでは：${info.kana}`);
   return box;
 }
 
@@ -1314,7 +1231,7 @@ const speechSupported = typeof window !== "undefined" && "speechSynthesis" in wi
   && typeof window.SpeechSynthesisUtterance === "function";
 
 function spokenWordOf(question) {
-  return question.word.includes("_") ? question.prompt.split(" ")[0] : question.word;
+  return question.word;
 }
 
 function speakEnglish(text) {

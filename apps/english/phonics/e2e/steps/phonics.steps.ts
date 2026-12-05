@@ -30,6 +30,35 @@ Then("フォニックスのコースと学習範囲が表示される", async ({
   await expect(page.locator(".mascot img")).toHaveJSProperty("naturalWidth", 1024);
 });
 
+Then("すべての問題に音のくぎりと意味があり、問題カードの「？」は1つだけ", async ({ page }) => {
+  const problems = await page.evaluate(`(() => {
+    const problems = [];
+    // 音のくぎりは「子音」か「母音（のばす音・(ッ)つき）」だけでできている
+    const unit = /^(ア|イ|ウ|エ|オ|アー|イー|ウー|エー|オー|ユー|ブ|ク|グ|ドゥ|トゥ|フ|ヴ|ハ|ジュ|シュ|チ|ル|ム|ヌ|ン|プ|ス|ズ|ユ)(\\(ッ\\))?$/;
+    for (const course of courses) {
+      for (const question of questionBank[course.id]) {
+        const where = course.id + " / " + question.prompt;
+        if (!question.choices.includes(question.answer)) problems.push(where + "：答えが選択肢にない");
+        if (course.id.startsWith("tricky")) continue;
+        const info = wordInfo[question.word];
+        if (!info) { problems.push(where + "：ことばデータがない"); continue; }
+        for (const part of info.split.split("・")) {
+          if (!unit.test(part)) problems.push(where + "：音のくぎりに使えない「" + part + "」");
+        }
+        if (!info.meaning || info.meaning.includes(info.kana)) problems.push(where + "：意味が答えになっている");
+        if (!question.card) {
+          const size = info.split.split("・").length;
+          const [start, end] = question.focus;
+          if (!(start >= 0 && start <= end && end < size)) problems.push(where + "：focus が範囲外");
+          if ((buildCard(question).match(/？/g) || []).length !== 1) problems.push(where + "：「？」が1つではない");
+        }
+      }
+    }
+    return problems;
+  })()`);
+  expect(problems).toEqual([]);
+});
+
 When("画面をスマートフォン幅にする", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
 });
