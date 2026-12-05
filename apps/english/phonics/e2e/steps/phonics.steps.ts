@@ -39,6 +39,10 @@ Then("すべての問題に音のくぎりと意味があり、問題カード�
       for (const question of questionBank[course.id]) {
         const where = course.id + " / " + question.prompt;
         if (!question.choices.includes(question.answer)) problems.push(where + "：答えが選択肢にない");
+        const labels = question.choices.map(choiceLabel);
+        if (labels.length !== 4 || new Set(labels).size !== 4) problems.push(where + "：選択肢が4つの別の文字になっていない " + labels.join(","));
+        // 「ア」と「ア（弱い）」のように、ボタンで見分けられない音を同じ問題に並べない
+        if (question.choices.includes("/æ/") && question.choices.includes("/ʌ/")) problems.push(where + "：2つの「ア」が並んでいる");
         if (course.id.startsWith("tricky")) continue;
         const info = wordInfo[question.word];
         if (!info) { problems.push(where + "：ことばデータがない"); continue; }
