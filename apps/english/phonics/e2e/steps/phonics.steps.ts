@@ -75,7 +75,7 @@ Then("横スクロールせずにコースを選べる", async ({ page }) => {
 
 When("アルファベットの子音①コースで挑戦を始める", async ({ page }) => {
   await openCourseSection(page);
-  await page.locator(`#courses [data-course="${COURSE}"] .course-start`).click();
+  await startCourse(page);
 });
 
 Then("コース一覧に「母音」と「子音」の見出しが表示される", async ({ page }) => {
@@ -212,7 +212,7 @@ Then("中断した挑戦が保存される", async ({ page }) => {
 When("3回のミスなし合格を達成する", async ({ page }) => {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     await openCourseSection(page);
-    await page.locator(`#courses [data-course="${COURSE}"] .course-start`).click();
+    await startCourse(page);
     await answerTenCorrectly(page);
     if (attempt < 2) await page.locator("#homeButton").click();
   }
@@ -267,4 +267,14 @@ async function answerTenCorrectly(page: import("@playwright/test").Page) {
 async function openCourseSection(page: import("@playwright/test").Page) {
   await page.locator(`#courses details:has([data-course="${COURSE}"])`)
     .evaluate((element) => { (element as HTMLDetailsElement).open = true; });
+}
+
+// コースを始める。はじめてのコースでは「おぼえよう」カードが出るので、問題を始める
+async function startCourse(page: import("@playwright/test").Page) {
+  await page.locator(`#courses [data-course="${COURSE}"] .course-start`).click();
+  if (await page.locator("#intro").isVisible()) {
+    await expect(page.locator("#introRule")).not.toBeEmpty();
+    await page.locator("#introStart").click();
+  }
+  await expect(page.locator("#quiz")).toBeVisible();
 }

@@ -92,6 +92,7 @@ const phonicsWords = {
   seed: { split: "ス・イー・ドゥ・オ", kana: "シード", meaning: "たね" },
   boat: { split: "ブ・オ・ウ・トゥ・オ", kana: "ボート", meaning: "小さな船" },
   moon: { split: "ム・ウー・ン", kana: "ムーン", meaning: "月" },
+  food: { split: "フ・ウー・ドゥ・オ", kana: "フード", meaning: "食べ物" },
   book: { split: "ブ・ウ(ッ)・ク", kana: "ブック", meaning: "本" },
   play: { split: "プ・ル・エ・イ", kana: "プレイ", meaning: "遊ぶ" },
   coin: { split: "ク・オ・イ・ン", kana: "コイン", meaning: "お金" },
